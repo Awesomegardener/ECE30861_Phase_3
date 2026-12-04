@@ -29,6 +29,9 @@ def test_candidate_commands_preserve_secrets_and_select_deployable_coverage():
         )
         assert not any("AUTOGRADER_COVERAGE_TOKEN" in flag for flag in args)
         env = config[role]["environment"]
+        updates = next(arg for arg in args if arg.startswith("--update-env-vars="))
+        _, delimiter, entries = updates.removeprefix("--update-env-vars=").split("^", 2)
+        assert dict(entry.split("=", 1) for entry in entries.split(delimiter)) == env
         if role == "system":
             assert env["AUTOGRADER_COVERAGE_ENABLED"] == "true"
         else:

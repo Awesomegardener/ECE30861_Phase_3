@@ -21,6 +21,11 @@ def commands(config, system_digest, tester_digest):
     result = {}
     for role, digest in (("system", system_digest), ("tester", tester_digest)):
         service = config[role]
+        # gcloud's default comma delimiter would split a multi-origin allowlist.
+        environment = service["environment"]
+        if any("|" in key or "|" in value for key, value in environment.items()):
+            raise ValueError("Environment settings contain the gcloud delimiter '|'")
+        env_updates = "|".join(f"{key}={value}" for key, value in environment.items())
         args = [
             "gcloud",
             "run",
@@ -36,7 +41,7 @@ def commands(config, system_digest, tester_digest):
             "--command=" + service["command"],
             "--args=" + service["args"],
             "--concurrency=" + service["concurrency"],
-            "--update-env-vars=" + ",".join(k + "=" + v for k, v in service["environment"].items()),
+            f"--update-env-vars=^|^{env_updates}",
         ]
         # Per-role overrides: the tester's 395-case run needs a longer request timeout.
         resources = {**config["resources"], **service.get("resources", {})}
