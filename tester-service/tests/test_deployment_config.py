@@ -6,6 +6,7 @@ import shlex
 from pathlib import Path
 
 import pytest
+from autograder.config import TEAM2, TEAM6, HarnessError, Settings
 
 ROOT = Path(__file__).resolve().parents[2]
 render = runpy.run_path(str(ROOT / "scripts/prepare_grading_deployment.py"))["commands"]
@@ -41,6 +42,19 @@ def test_candidate_commands_preserve_secrets_and_select_deployable_coverage():
     assert "cra-api-grading@sha256:" in commands["system"]
     assert "DATABASE_URL" not in config["tester"]["environment"]
     assert config["system"]["environment"]["AUTOGRADER_RESET_DATABASE"] == "cra_grading"
+
+
+def test_grading_tester_authorizes_the_registered_peer_system(monkeypatch):
+    config = json.loads((ROOT / "deploy/grading-config.json").read_text())
+    for key, value in config["tester"]["environment"].items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.setenv("AUTOGRADER_DATABASE_URL", "unused")
+    tester = Settings.environment("tester")
+    assert tester.authorize() == TEAM2
+    assert tester.authorize("http://136.116.160.182:8080") == TEAM6
+    with pytest.raises(HarnessError) as error:
+        tester.authorize("http://136.116.160.182:8081")
+    assert error.value.status == 400
 
 
 @pytest.mark.parametrize("digest", ["latest", "sha256:placeholder", "sha256:" + "a" * 63])
