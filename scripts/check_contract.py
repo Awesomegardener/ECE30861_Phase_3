@@ -17,6 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence-dir", type=Path, default=ROOT / "artifacts")
+    parser.add_argument(
+        "--require-observations",
+        action="store_true",
+        help="Fail unless each operation has a schema-checked, documented HTTP response",
+    )
     args = parser.parse_args()
     spec = yaml.safe_load((ROOT / "docs/openapi.yaml").read_text(encoding="utf-8"))
     validate_spec(spec)
@@ -77,6 +82,13 @@ def main():
                     "requirements": operation.get("x-requirements", []),
                     "route_present": (method, path) in implemented,
                     "contract_statuses": sorted(operation["responses"]),
+                    "exchanges": len(seen),
+                    "invalid_responses": sum(
+                        entry["schema_validation"] != "passed" for entry in seen
+                    ),
+                    "unobserved_statuses": sorted(
+                        set(operation["responses"]) - {str(entry["status"]) for entry in seen}
+                    ),
                     "observed_statuses": sorted({entry["status"] for entry in seen}),
                     "undocumented_observed_statuses": sorted(
                         {entry["status"] for entry in seen if not entry["documented"]}
@@ -98,6 +110,16 @@ def main():
     print(
         f"OpenAPI 3.1 valid; shared fixture matches all 25 locked packages; {len(status)} operations reported."
     )
+
+    for row in status:
+        if not row["route_present"]:
+            sys.exit(f"Missing route: {row['method']} {row['path']}")
+        if args.require_observations and (
+            not row["exchanges"]
+            or row["invalid_responses"]
+            or row["undocumented_observed_statuses"]
+        ):
+            sys.exit(f"Incomplete or invalid HTTP evidence: {row['method']} {row['path']}")
 
 
 if __name__ == "__main__":

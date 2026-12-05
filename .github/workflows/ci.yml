@@ -1,4 +1,4 @@
-name: CRA Phase 3, 4 and 5 checks
+name: CRA release validation
 
 on: [push, pull_request, workflow_dispatch]
 
@@ -37,7 +37,7 @@ jobs:
           docker compose -f cra-service/docker-compose.test.yml exec -T api python - < scripts/check_startup_schema.py | tee artifacts/schema-startup.json
           python scripts/check_deployment_runtime.py --project "$COMPOSE_PROJECT_NAME" --evidence-dir artifacts
           docker compose -f cra-service/docker-compose.test.yml exec -T api python - < scripts/check_local_rollback.py
-          python scripts/check_contract.py
+          python scripts/check_contract.py --require-observations
       - name: Capture service logs
         if: always()
         run: |

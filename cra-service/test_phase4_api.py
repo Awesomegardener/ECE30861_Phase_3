@@ -8,48 +8,12 @@ import datetime as dt
 import time
 
 import pytest
-from http_evidence import utc_now
-from jsonschema import Draft202012Validator
 
 STAGES = ("early_warning", "vulnerability_notification", "final_report")
 
 
 def call(api, method, path, status=200, **kwargs):
-    # Shared YAML omits negative responses for test-source, just as for clock.
-    # Preserve it; record and validate those explicitly disclosed extensions.
-    if (
-        (path == "/test/vulnerability-source" and status >= 400)
-        or (path.startswith("/vulnerabilities/") and status == 400)
-        or (path.endswith("/submissions") and status == 409)
-    ):
-        started = time.monotonic()
-        requested_at = utc_now()
-        response = api.session.request(method, api.base_url + path, timeout=10, **kwargs)
-        validation = "failed"
-        try:
-            Draft202012Validator(
-                {"$ref": "urn:cra:contract#/components/schemas/Error"}, registry=api.registry
-            ).validate(response.json())
-            assert response.json()["error"]["message"].strip()
-            validation = "passed"
-        finally:
-            api.evidence.record(
-                dict(
-                    test_id=api.test_id,
-                    method=method,
-                    path="/api/v1/vulnerabilities/{cveId}/affected-releases"
-                    if path.startswith("/vulnerabilities/")
-                    else "/api/v1" + path,
-                    requested_at_utc=requested_at,
-                    status=response.status_code,
-                    documented=False,
-                    schema_validation=validation,
-                    seconds=time.monotonic() - started,
-                ),
-                response=response,
-            )
-    else:
-        response = api.request(method, path, **kwargs)
+    response = api.request(method, path, **kwargs)
     assert response.status_code == status, response.text
     return response.json()
 
@@ -700,32 +664,16 @@ def test_ac07_concurrent_duplicate_submissions_have_one_winner(api):
 
     def send(_):
         with requests.Session() as session:
-            return session.post(
-                api.base_url + path,
+            return api.request(
+                "POST",
+                path,
+                session=session,
                 json=payload,
                 headers={"X-User-Id": "duplicate-regression"},
-                timeout=10,
             )
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         responses = list(pool.map(send, range(2)))
     assert sorted(r.status_code for r in responses) == [201, 409]
-    for response in responses:
-        schema = "Incident" if response.status_code == 201 else "Error"
-        Draft202012Validator(
-            {"$ref": "urn:cra:contract#/components/schemas/" + schema}, registry=api.registry
-        ).validate(response.json())
-        api.evidence.record(
-            dict(
-                test_id=api.test_id,
-                method="POST",
-                path="/api/v1/incidents/{incidentId}/submissions",
-                requested_at_utc=utc_now(),
-                status=response.status_code,
-                documented=response.status_code == 201,
-                schema_validation="passed",
-            ),
-            response=response,
-        )
     stored = call(api, "GET", f"/incidents/{result['incident_id']}")
     assert stored["deadlines"]["early_warning"]["submitted_at"] == payload["submitted_at"]
