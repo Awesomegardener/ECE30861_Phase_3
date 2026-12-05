@@ -29,3 +29,16 @@ Phase 2 planned release/SBOM registration in Phase 3, impact queries and deadlin
 | REQ-06/07 workflow limits | Deadlines appear on read; the operator must monitor them. No ENISA transmission or severe-incident one-month workflow. Use the external reporting process and retain receipts. [1–3] |
 | REQ-08 operational limits | Audit listing is unpaged; a large history can increase latency/memory. Planned work is paging with pod agreement, verified authentication and external retention. Test resets erase the grading log. [3,6] |
 | Final verification | Current branch tester contains a corrected observation path. Its assembled CI run is complete. The public tester still serves an earlier build; a public final-run window and Team 6 results remain open. [4,6,8] |
+
+## Q2.1 Completed specification and models
+
+| Artifact and version | Location and purpose |
+|---|---|
+| Phase 2 shared requirements and ACs | [Phase 2 Q3–5](../ECE30861%20Phase%202%20document.pdf), REQ-01–08, AC-01–10 and shared workflows. [2] |
+| Domain interface 1.1.0; adapter interface 0.4.2 | [Domain OpenAPI](../openapi.yaml), [tester schema](../autograder-openapi.yaml), [system schema](../system-test-openapi.yaml). Define inputs, success/error bodies, tester role separation and report output. [3,5] |
+| Architecture, deployment, dependencies and trust boundaries | [Phase 6 DFD](data-flow.svg) and [active revisions/settings](evidence/deployment.json). Identify the independently deployed API and tester, two logical DBs on one SQL instance, and the separate OSV operating mode. [6] |
+| Data and behavior models | [Persisted data, SBOM replacement, query/deadline and report/audit flows](../models.md); [design requirements phase5-1](../design-requirements.md). These models describe the same retained domain implementation at the engineering release. [3,4] |
+
+Compared the four route modules against all 17 OpenAPI operations, then verified their observed statuses and response schemas in CI. SQL DDL and transactions in `main.py`, `phase4.py`, `reports.py`, `audit.py` and `osv_source.py` account for the records shown in the models. Live service configuration and traffic identify the two roles and common SQL dependency; the new topology depicts fixture mode on the grader and OSV as an alternative. Older Phase 2 diagrams and historical README sections still mention Dependency-Track or a planned Compose host, and the old serving system's coverage label says six files although its provenance contains eight. Use the versioned final artifacts above. [2–4,6,7]
+
+![Team 2 data-flow and deployment boundaries](data-flow.svg)
