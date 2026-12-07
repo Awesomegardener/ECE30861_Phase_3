@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager, contextmanager
 from typing import Any, Literal
 
 import audit
+import observability
 import osv_source
 import phase4
 import psycopg2
@@ -28,9 +29,10 @@ from pydantic import AwareDatetime, BaseModel, Field, StrictStr, field_validator
 from sbom_validation import InvalidSbom, validate_sbom
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.routing import Match
 from timestamps import validate_timestamp
 
-logging.basicConfig(level=logging.INFO, format="%(message)s")
+observability.configure_logging()
 logger = logging.getLogger("cra.service")
 
 
@@ -43,6 +45,8 @@ async def lifespan(application: FastAPI):
         raise ValueError("Database startup attempts must be positive and delay finite/nonnegative")
     if not math.isfinite(timeout) or timeout < 2:
         raise ValueError("Database startup timeout must be finite and at least 2 seconds")
+    observability.slow_request_threshold_ms()  # Fail fast on invalid monitoring settings.
+    db_timeout_settings()  # Fail fast on invalid database timeout settings.
     deadline = time.monotonic() + timeout
     for attempt in range(1, attempts + 1):
         _startup_remaining_ms(deadline)
@@ -78,34 +82,76 @@ def home():
     }
 
 
+def _route_template(request: Request) -> str:
+    """Return the matched route pattern (e.g. /api/v1/releases/{releaseId}) for grouping."""
+    for route in request.app.router.routes:
+        match, _ = route.matches(request.scope)
+        if match == Match.FULL:
+            return getattr(route, "path", "<unknown>")
+    return "<unmatched>"
+
+
 @app.middleware("http")
 async def request_logging(request: Request, call_next):
     started = time.monotonic()
-    request_id = uuid.uuid4().hex
+    request_id = observability.request_id_from(request.headers)
+    token = observability.bind_request(request_id, observability.trace_id_from(request.headers))
     response_status = 500
+    error_type = None
     try:
         response = await call_next(request)
         response_status = response.status_code
-        response.headers["X-Request-Id"] = request_id
+        response.headers[observability.REQUEST_ID_HEADER] = request_id
         return response
+    except Exception as exc:
+        # Starlette turns this into a plain 500 after the middleware; record only its class.
+        error_type = type(exc).__name__
+        raise
     finally:
-        logger.info(
-            json.dumps(
-                {
-                    "event": "http_request",
-                    "request_id": request_id,
-                    "method": request.method,
-                    "path": request.url.path,
-                    "status": response_status,
-                    "user_id": request.headers.get("X-User-Id"),
-                    "duration_ms": round((time.monotonic() - started) * 1000, 2),
-                }
-            )
+        duration_ms = round((time.monotonic() - started) * 1000, 2)
+        slow = duration_ms >= observability.slow_request_threshold_ms()
+        fields = {
+            "event": "http_request",
+            "message": f"{request.method} {request.url.path[:256]} {response_status}",
+            "request_id": request_id,
+            "method": request.method,
+            "route": _route_template(request),
+            "path": request.url.path[:256],
+            "status": response_status,
+            "outcome": observability.outcome_for(response_status),
+            "slow": slow,
+            "duration_ms": duration_ms,
+            # Query strings, bodies and credentials are deliberately never logged.
+            "httpRequest": {
+                "requestMethod": request.method,
+                "requestUrl": request.url.path[:256],
+                "status": response_status,
+                "latency": f"{duration_ms / 1000:.6f}s",
+            },
+            # Actor identifier already recorded by the audit log; bounded, never a credential.
+            "user_id": (request.headers.get("X-User-Id") or "")[:64] or None,
+        }
+        if error_type:
+            fields["error_type"] = error_type
+        logger.log(
+            observability.severity_for(response_status, slow),
+            "http_request",
+            extra={"fields": fields},
         )
+        observability.unbind_request(token)
 
 
 @app.exception_handler(psycopg2.Error)
 async def database_exception_handler(request: Request, exc: psycopg2.Error):
+    if _database_failure_kind(exc) is None:
+        # Connect/timeout/connection-loss failures were already logged by database().
+        observability.log_event(
+            logger,
+            logging.ERROR,
+            "database_error",
+            error_type=type(exc).__name__,
+            sqlstate=getattr(exc, "pgcode", None),
+        )
     return JSONResponse(
         status_code=500,
         content={"error": {"code": "DATABASE_ERROR", "message": "Database operation failed"}},
@@ -139,11 +185,39 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 DB_URL = os.getenv("DATABASE_URL")
 
 
+# Request-path defaults (name, default, minimum, maximum). Every value is bounded so a
+# misconfiguration cannot remove the limit; explicit per-call options still win.
+DB_TIMEOUT_SETTINGS = {
+    "connect_timeout": ("DB_CONNECT_TIMEOUT_SECONDS", 5, 1, 30),
+    "statement_timeout_ms": ("DB_STATEMENT_TIMEOUT_MS", 15000, 100, 120000),
+    "lock_timeout_ms": ("DB_LOCK_TIMEOUT_MS", 10000, 100, 120000),
+    "idle_in_transaction_timeout_ms": ("DB_IDLE_IN_TRANSACTION_TIMEOUT_MS", 60000, 1000, 600000),
+}
+# TCP keepalives detect a vanished database host on TCP DSNs (ignored for Unix sockets,
+# e.g. the Cloud SQL connector) instead of blocking a worker thread indefinitely.
+DB_KEEPALIVES = {"keepalives": 1, "keepalives_idle": 30, "keepalives_interval": 10}
+
+
+def db_timeout_settings() -> dict[str, int]:
+    settings = {}
+    for option, (variable, default, minimum, maximum) in DB_TIMEOUT_SETTINGS.items():
+        raw = os.getenv(variable, str(default))
+        try:
+            value = int(raw)
+        except ValueError:
+            raise ValueError(f"{variable} must be an integer") from None
+        if not minimum <= value <= maximum:
+            raise ValueError(f"{variable} must be between {minimum} and {maximum}")
+        settings[option] = value
+    return settings
+
+
 def get_db_connection(
     *,
     connect_timeout: int = 5,
     statement_timeout_ms: int | None = None,
     lock_timeout_ms: int | None = None,
+    idle_in_transaction_timeout_ms: int | None = None,
     read_only: bool = False,
 ):
     if not DB_URL:
@@ -152,6 +226,7 @@ def get_db_connection(
     for name, value in (
         ("statement_timeout", statement_timeout_ms),
         ("lock_timeout", lock_timeout_ms),
+        ("idle_in_transaction_session_timeout", idle_in_transaction_timeout_ms),
     ):
         if value is not None:
             if value < 1:
@@ -160,17 +235,69 @@ def get_db_connection(
     if read_only:
         options += " -c default_transaction_read_only=on"
     return psycopg2.connect(
-        DB_URL, cursor_factory=RealDictCursor, connect_timeout=connect_timeout, options=options
+        DB_URL,
+        cursor_factory=RealDictCursor,
+        connect_timeout=connect_timeout,
+        options=options,
+        **DB_KEEPALIVES,
+    )
+
+
+def _database_failure_kind(exc: BaseException) -> str | None:
+    """Classify operational failures; None for ordinary SQL/constraint errors."""
+    if isinstance(exc, psycopg2.errors.QueryCanceled):
+        return "statement_timeout"
+    if isinstance(exc, psycopg2.errors.LockNotAvailable):
+        return "lock_timeout"
+    if isinstance(exc, (psycopg2.OperationalError, psycopg2.InterfaceError)):
+        return "connection_lost"
+    return None
+
+
+def _log_database_failure(event, exc, started, options, kind=None):
+    # Class and SQLSTATE only: psycopg2 messages can include host names, user names and SQL.
+    observability.log_event(
+        logger,
+        logging.ERROR if kind else logging.WARNING,
+        event,
+        error_type=type(exc).__name__,
+        sqlstate=getattr(exc, "pgcode", None),
+        failure=kind,
+        elapsed_ms=round((time.monotonic() - started) * 1000, 2),
+        connect_timeout_s=options.get("connect_timeout"),
+        statement_timeout_ms=options.get("statement_timeout_ms"),
+        lock_timeout_ms=options.get("lock_timeout_ms"),
     )
 
 
 @contextmanager
 def database(**connection_options):
-    """Commit on success, roll back on failure, and always close the connection."""
-    conn = get_db_connection(**connection_options)
+    """Commit on success, roll back on failure, and always close the connection.
+
+    Options not given by the caller take the bounded defaults above, so no request
+    waits indefinitely to connect, on a lock, on a runaway statement, or holds an
+    abandoned transaction open. A failed rollback never hides the original error.
+    """
+    options = {**db_timeout_settings(), **connection_options}
+    started = time.monotonic()
     try:
-        with conn:
-            yield conn
+        conn = get_db_connection(**options)
+    except psycopg2.OperationalError as exc:
+        _log_database_failure("database_connect_failed", exc, started, options)
+        raise
+    try:
+        yield conn
+        conn.commit()
+    except BaseException as exc:
+        kind = _database_failure_kind(exc)
+        if kind:
+            event = "database_connection_lost" if kind == "connection_lost" else "database_timeout"
+            _log_database_failure(event, exc, started, options, kind)
+        try:
+            conn.rollback()
+        except psycopg2.Error as rollback_exc:
+            _log_database_failure("database_rollback_failed", rollback_exc, started, options)
+        raise
     finally:
         conn.close()
 

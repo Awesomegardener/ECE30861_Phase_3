@@ -348,6 +348,75 @@ do not blindly reuse new HTTP probe settings with its image. Database backup
 restore/migration is a separate approved recovery action, preferably to a new
 instance; never delete a database or local volume to repair startup.
 
+## 8. Monitor request latency, errors and service health
+
+*Phase 6 addition (December 2026, branch `phase-6-alternate`). Not yet deployed;
+nothing below creates cloud resources. Code: `cra-service/observability.py` and
+the `request_logging` middleware in `cra-service/main.py`.*
+
+Every application log line is one JSON object on stdout. Cloud Run's logging agent
+maps `severity`, `message`, `httpRequest` and `logging.googleapis.com/trace` onto
+the LogEntry; the remaining keys are filterable under `jsonPayload`. Each request
+produces one `http_request` entry:
+
+| Field | Meaning |
+|---|---|
+| `request_id` | Correlation ID, also returned as `X-Request-Id`. A well-formed inbound `X-Request-Id` (8–128 chars of `A-Z a-z 0-9 . _ : -`) is propagated; anything else is replaced by a random 32-hex ID. Every other log line written while the request runs (e.g. database failures) carries the same `request_id`. |
+| `method`, `route`, `path` | `route` is the matched template (`/api/v1/releases/{releaseId}/sbom`) for aggregation; `path` is the concrete path (max 256 chars). |
+| `status`, `outcome` | HTTP status and `success` / `client_error` (4xx) / `server_error` (5xx). |
+| `duration_ms`, `slow` | Server processing time; `slow` is true at or above `SLOW_REQUEST_THRESHOLD_MS` (default 1000). |
+| `severity` | `ERROR` for 5xx, `WARNING` for 4xx or slow requests, otherwise `INFO`. |
+| `error_type` | Exception class only, when an unhandled exception escaped the app. |
+| `httpRequest.latency` | Same duration in Cloud Logging's `"0.123456s"` format. |
+| `logging.googleapis.com/trace` | Set when Cloud Run sends `X-Cloud-Trace-Context`/`traceparent` **and** `GOOGLE_CLOUD_PROJECT` is configured; otherwise `trace_id`. |
+
+Never logged: request or response bodies (including SBOMs), query strings,
+`Authorization`/other headers, database exception messages, DSNs or passwords.
+`user_id` is the `X-User-Id` actor identifier (≤64 chars) already recorded by the
+audit log; it is not a credential.
+
+Optional environment variables (no secrets): `SLOW_REQUEST_THRESHOLD_MS`
+(positive number; invalid values stop startup) and `GOOGLE_CLOUD_PROJECT`
+(enables trace linking in Logs Explorer). Database timeout settings and failure
+events are described in [the database resilience notes](phase6-database-resilience.md).
+
+**Logs Explorer queries** (replace `SERVICE`):
+
+```text
+resource.type="cloud_run_revision" AND resource.labels.service_name="SERVICE"
+jsonPayload.event="http_request" AND severity>=ERROR          -- server errors
+jsonPayload.event="http_request" AND jsonPayload.outcome="client_error"
+jsonPayload.event="http_request" AND jsonPayload.slow=true    -- slow requests
+jsonPayload.route="/api/v1/releases/{releaseId}/sbom" AND jsonPayload.duration_ms>=500
+jsonPayload.request_id="VALUE_FROM_X_REQUEST_ID_HEADER"       -- one request end to end
+jsonPayload.event=~"^database_"                               -- DB connect/timeout events
+```
+
+**Latency and error-rate dashboards.** Cloud Run's built-in metrics already chart
+request count by response class and request latency percentiles per revision. For
+per-route application latency, an operator may (with approval, since it is a cloud
+change) create a *distribution* log-based metric on `jsonPayload.duration_ms` with
+labels `route` and `outcome`, filtered on `jsonPayload.event="http_request"`, and
+an alert on `severity>=ERROR` counts. These have not been created.
+
+**Service health.** `/health/live` (process up, no DB) and `/health/ready`
+(bounded `SELECT 1`, 503 when the DB is unavailable) are unchanged; use them as
+the probes in [Health checks](#health-checks). Probe requests also appear as
+`http_request` entries, so a run of readiness 503s is visible as `severity>=ERROR`,
+next to a `database_connect_failed` or `database_timeout` event (same `request_id`)
+naming the failure class.
+
+**Locally:** `docker compose -f cra-service/docker-compose.test.yml logs api | grep '"outcome": "server_error"'`,
+or pipe the JSON lines through `jq 'select(.event=="http_request") | [.route,.status,.duration_ms]'`.
+
+Limitations: Uvicorn's own plain-text access line (`"GET /path HTTP/1.1" 200`)
+is still emitted alongside the JSON entry and may include a query string; the
+service's routes do not accept credentials in query strings. When an unhandled
+exception escapes, Starlette's outer error handler produces the plain 500 after
+the middleware, so that one response lacks the `X-Request-Id` header (the log
+entry still has the ID). `duration_ms` measures server time only, not cold
+start or network time; use Cloud Run's request latency metric for end-to-end.
+
 ## Troubleshooting and remaining gates
 
 | Symptom | Check first |
@@ -356,7 +425,7 @@ instance; never delete a database or local volume to repair startup.
 | Secret fetch denied | Runtime identity, secret-level Accessor, enabled numeric version |
 | Socket/connect failure | SQL attachment, exact instance name/DSN, Cloud SQL Client, instance running, password |
 | Schema setup fails | App table ownership/schema CREATE; incompatible types require review, no reset |
-| Ready 503, live 200 | DB reachability/connections/query timeout; inspect SQL metrics, avoid liveness restart loops |
+| Ready 503, live 200 | DB reachability/connections/query timeout; filter `jsonPayload.event=~"^database_"`; inspect SQL metrics, avoid liveness restart loops |
 | Too many connections/slow requests | Max instances, concurrency, overlapping revisions, SQL CPU/memory; measure before changing size |
 | Image build denied | Build account repository Writer, Logs Writer, source token access, trigger SHA/config path |
 
