@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager, contextmanager
 from typing import Any, Literal
 
 import audit
+import observability
 import osv_source
 import phase4
 import psycopg2
@@ -28,9 +29,10 @@ from pydantic import AwareDatetime, BaseModel, Field, StrictStr, field_validator
 from sbom_validation import InvalidSbom, validate_sbom
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.routing import Match
 from timestamps import validate_timestamp
 
-logging.basicConfig(level=logging.INFO, format="%(message)s")
+observability.configure_logging()
 logger = logging.getLogger("cra.service")
 
 
@@ -43,6 +45,7 @@ async def lifespan(application: FastAPI):
         raise ValueError("Database startup attempts must be positive and delay finite/nonnegative")
     if not math.isfinite(timeout) or timeout < 2:
         raise ValueError("Database startup timeout must be finite and at least 2 seconds")
+    observability.slow_request_threshold_ms()  # Fail fast on invalid monitoring settings.
     deadline = time.monotonic() + timeout
     for attempt in range(1, attempts + 1):
         _startup_remaining_ms(deadline)
@@ -78,30 +81,63 @@ def home():
     }
 
 
+def _route_template(request: Request) -> str:
+    """Return the matched route pattern (e.g. /api/v1/releases/{releaseId}) for grouping."""
+    for route in request.app.router.routes:
+        match, _ = route.matches(request.scope)
+        if match == Match.FULL:
+            return getattr(route, "path", "<unknown>")
+    return "<unmatched>"
+
+
 @app.middleware("http")
 async def request_logging(request: Request, call_next):
     started = time.monotonic()
-    request_id = uuid.uuid4().hex
+    request_id = observability.request_id_from(request.headers)
+    token = observability.bind_request(request_id, observability.trace_id_from(request.headers))
     response_status = 500
+    error_type = None
     try:
         response = await call_next(request)
         response_status = response.status_code
-        response.headers["X-Request-Id"] = request_id
+        response.headers[observability.REQUEST_ID_HEADER] = request_id
         return response
+    except Exception as exc:
+        # Starlette turns this into a plain 500 after the middleware; record only its class.
+        error_type = type(exc).__name__
+        raise
     finally:
-        logger.info(
-            json.dumps(
-                {
-                    "event": "http_request",
-                    "request_id": request_id,
-                    "method": request.method,
-                    "path": request.url.path,
-                    "status": response_status,
-                    "user_id": request.headers.get("X-User-Id"),
-                    "duration_ms": round((time.monotonic() - started) * 1000, 2),
-                }
-            )
+        duration_ms = round((time.monotonic() - started) * 1000, 2)
+        slow = duration_ms >= observability.slow_request_threshold_ms()
+        fields = {
+            "event": "http_request",
+            "message": f"{request.method} {request.url.path[:256]} {response_status}",
+            "request_id": request_id,
+            "method": request.method,
+            "route": _route_template(request),
+            "path": request.url.path[:256],
+            "status": response_status,
+            "outcome": observability.outcome_for(response_status),
+            "slow": slow,
+            "duration_ms": duration_ms,
+            # Query strings, bodies and credentials are deliberately never logged.
+            "httpRequest": {
+                "requestMethod": request.method,
+                "requestUrl": request.url.path[:256],
+                "status": response_status,
+                "latency": f"{duration_ms / 1000:.6f}s",
+            },
+            # Actor identifier already recorded by the audit log; bounded, never a credential.
+            "user_id": (request.headers.get("X-User-Id") or "")[:64] or None,
+        }
+        if error_type:
+            fields["error_type"] = error_type
+        logger.log(
+            observability.severity_for(response_status, slow),
+            "http_request",
+            extra={"fields": fields},
         )
+        observability.unbind_request(token)
 
 
 @app.exception_handler(psycopg2.Error)
