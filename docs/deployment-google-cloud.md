@@ -377,7 +377,8 @@ audit log; it is not a credential.
 
 Optional environment variables (no secrets): `SLOW_REQUEST_THRESHOLD_MS`
 (positive number; invalid values stop startup) and `GOOGLE_CLOUD_PROJECT`
-(enables trace linking in Logs Explorer).
+(enables trace linking in Logs Explorer). Database timeout settings and failure
+events are described in [the database resilience notes](phase6-database-resilience.md).
 
 **Logs Explorer queries** (replace `SERVICE`):
 
@@ -388,6 +389,7 @@ jsonPayload.event="http_request" AND jsonPayload.outcome="client_error"
 jsonPayload.event="http_request" AND jsonPayload.slow=true    -- slow requests
 jsonPayload.route="/api/v1/releases/{releaseId}/sbom" AND jsonPayload.duration_ms>=500
 jsonPayload.request_id="VALUE_FROM_X_REQUEST_ID_HEADER"       -- one request end to end
+jsonPayload.event=~"^database_"                               -- DB connect/timeout events
 ```
 
 **Latency and error-rate dashboards.** Cloud Run's built-in metrics already chart
@@ -400,7 +402,9 @@ an alert on `severity>=ERROR` counts. These have not been created.
 **Service health.** `/health/live` (process up, no DB) and `/health/ready`
 (bounded `SELECT 1`, 503 when the DB is unavailable) are unchanged; use them as
 the probes in [Health checks](#health-checks). Probe requests also appear as
-`http_request` entries, so a run of readiness 503s is visible as `severity>=ERROR`.
+`http_request` entries, so a run of readiness 503s is visible as `severity>=ERROR`,
+next to a `database_connect_failed` or `database_timeout` event (same `request_id`)
+naming the failure class.
 
 **Locally:** `docker compose -f cra-service/docker-compose.test.yml logs api | grep '"outcome": "server_error"'`,
 or pipe the JSON lines through `jq 'select(.event=="http_request") | [.route,.status,.duration_ms]'`.
@@ -421,7 +425,7 @@ start or network time; use Cloud Run's request latency metric for end-to-end.
 | Secret fetch denied | Runtime identity, secret-level Accessor, enabled numeric version |
 | Socket/connect failure | SQL attachment, exact instance name/DSN, Cloud SQL Client, instance running, password |
 | Schema setup fails | App table ownership/schema CREATE; incompatible types require review, no reset |
-| Ready 503, live 200 | DB reachability/connections/query timeout; inspect SQL metrics, avoid liveness restart loops |
+| Ready 503, live 200 | DB reachability/connections/query timeout; filter `jsonPayload.event=~"^database_"`; inspect SQL metrics, avoid liveness restart loops |
 | Too many connections/slow requests | Max instances, concurrency, overlapping revisions, SQL CPU/memory; measure before changing size |
 | Image build denied | Build account repository Writer, Logs Writer, source token access, trigger SHA/config path |
 
