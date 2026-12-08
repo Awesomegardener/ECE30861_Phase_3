@@ -1,0 +1,13 @@
+{
+  "scope": "selected-record:GHSA-j8r2-6x86-q33q",
+  "source_url": "https://api.osv.dev/v1/vulns/GHSA-j8r2-6x86-q33q",
+  "fetched_at": "2026-12-04T15:28:46.224021Z",
+  "upstream_sha256": "b1406bba8bb422349775a09e7450ade69f629c6b138024bd21c5d121f3cd0a3e",
+  "bundle_sha256": "7ceaa0c23ee48ad266648399a610e86c0e32f8d3c7ada640da4edb95750db5e4",
+  "cve": "CVE-2023-32681",
+  "observed": {
+    "pkg:pypi/requests@2.30.0": true,
+    "pkg:pypi/requests@2.31.0": false
+  },
+  "method": "Official HTTPS fetch, pinned schema/digest validation and in-process matcher. No database import or production refresh."
+}

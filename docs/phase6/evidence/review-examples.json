@@ -1,0 +1,161 @@
+{
+  "test_ac06_create_read_preserves": [
+    {
+      "id": "cra-service/test_phase4_api.py::test_ac06_create_read_preserves_awareness_actor_classification_rationale[mandatory]",
+      "status": 200,
+      "body": {
+        "incident_id": "inc-2b0d1d981c914af2b00de72b0ff7e637",
+        "cve_id": "CVE-2026-100",
+        "awareness_at": "2026-11-01T00:00:00Z",
+        "created_by": "phase3-test-engineer",
+        "classification": "mandatory",
+        "rationale": "  Engineer-confirmed exploitation; preserve rationale.\n",
+        "fix_available_at": null,
+        "deadlines": {
+          "early_warning": {
+            "deadline_at": "2026-11-02T00:00:00Z",
+            "submitted_at": null,
+            "status": "pending"
+          },
+          "vulnerability_notification": {
+            "deadline_at": "2026-11-04T00:00:00Z",
+            "submitted_at": null,
+            "status": "pending"
+          },
+          "final_report": {
+            "deadline_at": null,
+            "submitted_at": null,
+            "status": "not_applicable"
+          }
+        }
+      }
+    },
+    {
+      "id": "cra-service/test_phase4_api.py::test_ac06_create_read_preserves_awareness_actor_classification_rationale[voluntary]",
+      "status": 200,
+      "body": {
+        "incident_id": "inc-b54eec203505402e86cbfca137822011",
+        "cve_id": "CVE-2026-100",
+        "awareness_at": "2026-11-01T00:00:00Z",
+        "created_by": "phase3-test-engineer",
+        "classification": "voluntary",
+        "rationale": "  Engineer-confirmed exploitation; preserve rationale.\n",
+        "fix_available_at": null,
+        "deadlines": {
+          "early_warning": {
+            "deadline_at": null,
+            "submitted_at": null,
+            "status": "not_applicable"
+          },
+          "vulnerability_notification": {
+            "deadline_at": null,
+            "submitted_at": null,
+            "status": "not_applicable"
+          },
+          "final_report": {
+            "deadline_at": null,
+            "submitted_at": null,
+            "status": "not_applicable"
+          }
+        }
+      }
+    }
+  ],
+  "test_ac08_complete_case": [
+    {
+      "id": "cra-service/test_phase5_api.py::test_ac08_complete_case_has_every_field_and_no_missing_fields",
+      "status": 200,
+      "body": {
+        "incident_id": "inc-5e13ded99e90446988dd365e4a910f18",
+        "stage": "early_warning",
+        "generated_at": "2026-11-01T23:59:59Z",
+        "data": {
+          "member_states": [
+            "DE",
+            "FR"
+          ]
+        },
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "cra-service/test_phase5_api.py::test_ac08_complete_case_has_every_field_and_no_missing_fields",
+      "status": 200,
+      "body": {
+        "incident_id": "inc-5e13ded99e90446988dd365e4a910f18",
+        "stage": "vulnerability_notification",
+        "generated_at": "2026-11-01T23:59:59Z",
+        "data": {
+          "sensitivity": "TLP:AMBER",
+          "exploit_nature": "Remote exploitation of vulnerable library",
+          "user_mitigations": "Disable affected feature until update",
+          "product_information": "ExampleRouter 2.4.1",
+          "vulnerability_nature": "Input validation vulnerability",
+          "corrective_measures_taken": "Patched library version prepared"
+        },
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "cra-service/test_phase5_api.py::test_ac08_complete_case_has_every_field_and_no_missing_fields",
+      "status": 200,
+      "body": {
+        "incident_id": "inc-5e13ded99e90446988dd365e4a910f18",
+        "stage": "final_report",
+        "generated_at": "2026-11-01T23:59:59Z",
+        "data": {
+          "impact": "Remote code execution on exposed devices",
+          "severity": "high",
+          "vulnerability_description": "Heap overflow in parser",
+          "corrective_measure_details": "Firmware 2.4.2 replaces the parser",
+          "malicious_actor_information": "Unknown actor"
+        },
+        "missing_fields": []
+      }
+    }
+  ],
+  "test_ac08_incomplete_case": [
+    {
+      "id": "cra-service/test_phase5_api.py::test_ac08_incomplete_case_lists_exactly_the_two_missing_72h_fields",
+      "status": 200,
+      "body": {
+        "incident_id": "inc-402f1740e01f419b90a5356782e6f5f0",
+        "stage": "vulnerability_notification",
+        "generated_at": "2026-11-01T23:59:59Z",
+        "data": {
+          "sensitivity": "TLP:AMBER",
+          "user_mitigations": "   ",
+          "product_information": "ExampleRouter 2.4.1",
+          "vulnerability_nature": "Input validation vulnerability",
+          "corrective_measures_taken": "Patched library version prepared"
+        },
+        "missing_fields": [
+          "exploit_nature",
+          "user_mitigations"
+        ]
+      }
+    }
+  ],
+  "test_ac03_invalid_sbom_never_changes_inventory": [
+    {
+      "id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-malformed]",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_JSON",
+          "message": "Malformed JSON payload"
+        }
+      }
+    },
+    {
+      "id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-plaintext]",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "SBOM Content-Type must be application/json or application/vnd.cyclonedx+json"
+        }
+      }
+    }
+  ]
+}
