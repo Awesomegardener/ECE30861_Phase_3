@@ -1,0 +1,403 @@
+{
+  "run_url": "https://github.com/Awesomegardener/ECE30861_Phase_3/actions/runs/47363837144",
+  "commit": "0590083c827ab4979bcc59300de8f590f9a86a8a",
+  "target": "Ubuntu GitHub-hosted runner, Docker Compose PostgreSQL 16 and Python 3.11 API on loopback",
+  "started_at": "2026-12-04T15:21:44.221723Z",
+  "completed_http_at": "2026-12-04T15:22:31.120347Z",
+  "junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "758",
+    "time": "47.813",
+    "timestamp": "2026-12-04T15:21:43.542419+00:00",
+    "hostname": "runnervm5g69j"
+  },
+  "artifact_sha256": "41736dad037bfe8da9309ccdb4aa8ae70881b5601de67ea8d63548f22ece1aaa",
+  "ac04": [
+    {
+      "case": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[0]",
+      "seconds": 0.0102,
+      "http_status": 200
+    },
+    {
+      "case": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[1]",
+      "seconds": 0.011,
+      "http_status": 200
+    },
+    {
+      "case": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[2]",
+      "seconds": 0.0101,
+      "http_status": 200
+    },
+    {
+      "case": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[3]",
+      "seconds": 0.0103,
+      "http_status": 200
+    },
+    {
+      "case": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[4]",
+      "seconds": 0.0102,
+      "http_status": 200
+    }
+  ],
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/releases",
+      "requirements": [
+        "REQ-01",
+        "REQ-08"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "201",
+        "400",
+        "409"
+      ],
+      "exchanges": 281,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        201,
+        400,
+        409
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/{releaseId}",
+      "requirements": [
+        "REQ-01"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "404"
+      ],
+      "exchanges": 10,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        404
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/releases/{releaseId}/sbom",
+      "requirements": [
+        "REQ-02",
+        "REQ-08"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "400",
+        "404"
+      ],
+      "exchanges": 211,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        400,
+        404
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/{releaseId}/components",
+      "requirements": [
+        "REQ-02"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "404"
+      ],
+      "exchanges": 194,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        404
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vulnerabilities/{cveId}/affected-releases",
+      "requirements": [
+        "REQ-03",
+        "REQ-04"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "400",
+        "404",
+        "503"
+      ],
+      "exchanges": 31,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        400,
+        404,
+        503
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/incidents",
+      "requirements": [
+        "REQ-05",
+        "REQ-06",
+        "REQ-08"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "201",
+        "400"
+      ],
+      "exchanges": 212,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        201,
+        400
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents/{incidentId}",
+      "requirements": [
+        "REQ-05",
+        "REQ-06"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "404"
+      ],
+      "exchanges": 124,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        404
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/incidents/{incidentId}",
+      "requirements": [
+        "REQ-06",
+        "REQ-08"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "400",
+        "404"
+      ],
+      "exchanges": 68,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        400,
+        404
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/incidents/{incidentId}/submissions",
+      "requirements": [
+        "REQ-06",
+        "REQ-08"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "201",
+        "400",
+        "404",
+        "409"
+      ],
+      "exchanges": 68,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        201,
+        400,
+        404,
+        409
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/incidents/{incidentId}/report-data/{stage}",
+      "requirements": [
+        "REQ-07",
+        "REQ-08"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "400",
+        "404"
+      ],
+      "exchanges": 47,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        400,
+        404
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents/{incidentId}/reports/{stage}",
+      "requirements": [
+        "REQ-07"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "400",
+        "404"
+      ],
+      "exchanges": 30,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        400,
+        404
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit-logs",
+      "requirements": [
+        "REQ-08"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "200"
+      ],
+      "exchanges": 32,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/audit-logs/{eventId}",
+      "requirements": [
+        "REQ-08"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "405"
+      ],
+      "exchanges": 2,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        405
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/audit-logs/{eventId}",
+      "requirements": [
+        "REQ-08"
+      ],
+      "route_present": true,
+      "contract_statuses": [
+        "405"
+      ],
+      "exchanges": 2,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        405
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/test/reset",
+      "requirements": [],
+      "route_present": true,
+      "contract_statuses": [
+        "204"
+      ],
+      "exchanges": 402,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        204
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/test/clock",
+      "requirements": [],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "400"
+      ],
+      "exchanges": 463,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        400
+      ],
+      "undocumented_observed_statuses": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/test/vulnerability-source",
+      "requirements": [],
+      "route_present": true,
+      "contract_statuses": [
+        "200",
+        "400"
+      ],
+      "exchanges": 37,
+      "invalid_responses": 0,
+      "unobserved_statuses": [],
+      "observed_statuses": [
+        200,
+        400
+      ],
+      "undocumented_observed_statuses": []
+    }
+  ],
+  "restart_result": "AC-10 passed: 2 releases, 25 components, 1 incident, 3 stage reports and 8 audit events identical after restart",
+  "http_exchanges": 2214,
+  "http_status_checks": 2214
+}

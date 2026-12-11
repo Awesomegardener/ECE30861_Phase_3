@@ -1,0 +1,179 @@
+{
+  "system": {
+    "revision": "cra-phase3-api-00009-tx4",
+    "image": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-api-grading@sha256:67a094f3353995af5b2f8ff97a0fd2e37cf348ad700788ed1c279913427b77f1",
+    "digest": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-api-grading@sha256:67a094f3353995af5b2f8ff97a0fd2e37cf348ad700788ed1c279913427b77f1",
+    "cpu": {
+      "cpu": "1",
+      "memory": "1Gi"
+    },
+    "concurrency": 8,
+    "timeout_seconds": 900,
+    "scaling": {
+      "autoscaling.knative.dev/maxScale": "1"
+    },
+    "env": {
+      "AUTOGRADER_RUN_TIMEOUT_SECONDS": "600",
+      "VULNERABILITY_SOURCE": "fixture",
+      "VULNERABILITY_TEST_DATABASE": "cra_grading"
+    },
+    "cloud_sql": "cra-vulnerability-service:us-central1:cra-phase3-pg",
+    "registry_tags": [
+      "1be34087eeaa29714819a8d3b270c8cfad0be32b"
+    ],
+    "traffic": 100,
+    "discovery": {
+      "service": "Team 2 CRA",
+      "role": "system",
+      "enabled": true,
+      "endpoints": {
+        "setup": "POST /test/setup",
+        "report": "GET /test/report?session_id=..."
+      }
+    },
+    "ready": {
+      "status": 200,
+      "body": {
+        "status": "ready"
+      }
+    }
+  },
+  "tester": {
+    "revision": "cra-phase3-tester-00013-cw7",
+    "image": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-tester@sha256:698e5d0decefeec79140e3b2945bc0512f9f26d516495750cb52be4b12b1fc9d",
+    "digest": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-tester@sha256:698e5d0decefeec79140e3b2945bc0512f9f26d516495750cb52be4b12b1fc9d",
+    "cpu": {
+      "cpu": "1",
+      "memory": "1Gi"
+    },
+    "concurrency": 4,
+    "timeout_seconds": 1900,
+    "scaling": {
+      "autoscaling.knative.dev/maxScale": "1"
+    },
+    "env": {
+      "AUTOGRADER_RUN_TIMEOUT_SECONDS": "1800",
+      "AUTOGRADER_SETUP_TIMEOUT_SECONDS": "60",
+      "AUTOGRADER_APPROVED_TARGETS": "https://cra-phase3-api-456725640364.us-central1.run.app,http://136.116.160.182:8080"
+    },
+    "cloud_sql": "cra-vulnerability-service:us-central1:cra-phase3-pg",
+    "registry_tags": [
+      "440136b0e6d888bcc728295ba5aa639155767940"
+    ],
+    "traffic": 100,
+    "discovery": {
+      "service": "Team 2 CRA",
+      "role": "tester",
+      "enabled": true,
+      "endpoints": {
+        "setup": "POST /test/setup",
+        "report": "GET /test/report?session_id=...",
+        "run": "POST /test/run"
+      }
+    },
+    "ready": {
+      "status": 200,
+      "body": {
+        "status": "ready"
+      }
+    },
+    "prior_observed_revision": "cra-phase3-tester-00012-bfx",
+    "observed_again_at": "2026-12-04T15:38:13.039597+00:00",
+    "change_observed": "New revision served 100% on the second read, with same image digest and additional allowed Team 6 origin. The allowlist does not establish a new peer test window."
+  },
+  "cloud_sql": {
+    "databaseVersion": "POSTGRES_16",
+    "settings": {
+      "dataDiskSizeGb": "10",
+      "databaseFlags": [
+        {
+          "name": "cloudsql.iam_authentication",
+          "value": "on"
+        }
+      ],
+      "storageAutoResize": true,
+      "storageAutoResizeLimit": "0",
+      "tier": "db-f1-micro"
+    }
+  },
+  "checked_on": "2026-12-04",
+  "region": "us-central1",
+  "methods": [
+    "Cloud Run services.describe and revisions.describe at active traffic",
+    "Artifact Registry dockerImages.list",
+    "Cloud SQL instances.describe",
+    "Unauthenticated GET /test and /health/ready on registered bases; IPv4 retry after initial timeout"
+  ],
+  "hosted": {
+    "session_id": "07556c4e-a9bf-4fac-86f1-e08489a18394",
+    "target_url": "https://cra-phase3-api-456725640364.us-central1.run.app",
+    "outcomes": {
+      "pass": 395
+    },
+    "phase5_run_date": "2026-11-22",
+    "retrieved_date": "2026-12-04",
+    "nonpassing_ids": [],
+    "domain_source_sha256": {
+      "cra-service/main.py": "c978b45799da1077079acb0df6d320eb2c01271665544823d6d775e2ba00ed9f",
+      "cra-service/audit.py": "e9f484a98e055830151f2ca139048b4b3ffce48cfe392f7bf4f39aee4495807a",
+      "cra-service/phase4.py": "b19a8ba5ff7c8627280d08e74150a44ec94fa719fe864d913ae323e29c4a2721",
+      "cra-service/reports.py": "eac4b0a498ecaca677aa791d9dd5460507a536f2835d6a2a21e83ef0302deef6",
+      "cra-service/osv_source.py": "6c6084c56e81635afa032a3391edbab8d8be059995325d425c708cdb64380940",
+      "cra-service/timestamps.py": "e170fe11f320e3990e3d739a7e59824e29549d3d32c7bd47584071876f22608c",
+      "cra-service/purl_matching.py": "fd359507bbcf45c4d188edcfa348d94f46f05723548b28bf956caa3d42ceeb07",
+      "cra-service/sbom_validation.py": "68d5f9544f4ad2274d7cb9e646c17f7e822d1da0aeb089b26c1d809ad885ac8a"
+    }
+  },
+  "peer-historical": {
+    "session_id": "139f9cb1-868f-4d46-89f6-696f00dd6e59",
+    "target_url": "http://136.116.160.182:8080",
+    "outcomes": {
+      "pass": 393,
+      "fail": 2
+    },
+    "phase5_run_date": "2026-11-22",
+    "retrieved_date": "2026-12-04",
+    "nonpassing_ids": [
+      "cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[null]",
+      "cra-service/test_phase5_api.py::test_q7_other_or_missing_content_type_is_400[None]"
+    ]
+  },
+  "monitoring_latest_points": {
+    "database/disk/quota": {
+      "interval": {
+        "startTime": "2026-12-04T15:22:00Z",
+        "endTime": "2026-12-04T15:22:00Z"
+      },
+      "value": {
+        "int64Value": "10464022528"
+      }
+    },
+    "database/disk/bytes_used": {
+      "interval": {
+        "startTime": "2026-12-04T15:22:00Z",
+        "endTime": "2026-12-04T15:22:00Z"
+      },
+      "value": {
+        "int64Value": "92053504"
+      }
+    },
+    "database/memory/quota": {
+      "interval": {
+        "startTime": "2026-12-04T15:21:00Z",
+        "endTime": "2026-12-04T15:21:00Z"
+      },
+      "value": {
+        "int64Value": "643825664"
+      }
+    }
+  },
+  "registry": {
+    "cell": "Endpoints!H25",
+    "sheet_id": 508969597,
+    "verified_update": "2026-12-04",
+    "tester_client_allowance_seconds": 1950,
+    "tester_batch_seconds": 1800,
+    "tester_http_limit_seconds": 1900,
+    "method": "Bounded team-row read; update only userEnteredValue at H25; exact formatted text readback with existing wrap strategy."
+  }
+}

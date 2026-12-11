@@ -1,0 +1,93 @@
+{
+  "run": 47363837144,
+  "sha": "0590083c827ab4979bcc59300de8f590f9a86a8a",
+  "artifact_sha256": "88be6af78118b92a356e7c95088a90db3eb2d6137425b935893e684e8b996bc0",
+  "junit": {
+    "autograder/http-results.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "4",
+      "tests": "8",
+      "time": "71.205",
+      "timestamp": "2026-12-04T15:22:12.724311+00:00",
+      "hostname": "runnervm5g69j"
+    },
+    "contract-live/results.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "9",
+      "time": "194.662",
+      "timestamp": "2026-12-04T15:24:33.330217+00:00",
+      "hostname": "runnervm5g69j"
+    }
+  },
+  "reports": {
+    "autograder/tester-report.json": {
+      "target_url": "http://api:8080",
+      "session_id": "19e02817-cbac-44cd-b1f5-ffcb85191b17",
+      "counts": {
+        "pass": 395,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "coverage": {
+        "code": {
+          "covered": null,
+          "total": null
+        },
+        "component": {
+          "covered": null,
+          "total": null
+        },
+        "system": {
+          "covered": 9,
+          "total": 10
+        }
+      }
+    },
+    "contract-live/tester-report.json": {
+      "target_url": "https://cra-phase3-api-456725640364.us-central1.run.app",
+      "session_id": "b8750629-9d17-4c71-9170-2b9f517add7c",
+      "counts": {
+        "pass": 395,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "coverage": {
+        "code": {
+          "covered": 359,
+          "total": 964
+        },
+        "component": {
+          "covered": null,
+          "total": null
+        },
+        "system": {
+          "covered": 9,
+          "total": 10
+        },
+        "model": {
+          "covered": 9,
+          "total": 10
+        }
+      }
+    }
+  },
+  "osv": {
+    "status": "passed",
+    "checks": [
+      "CLI imports raw OSV records with provenance; PyPI range excludes fixed version; known-empty and unknown differ",
+      "wrong hash, invalid schema and real SQL failure cannot partially activate a snapshot",
+      "stale source and unsupported Git comparisons return explicit 503, never empty/unknown",
+      "non-grading OSV database refuses resets and fixture injection; domain and snapshot rows survive",
+      "active snapshot/provenance and exact matching persist across API restart",
+      "real database connection failure returns sanitized source-unavailable 503 and recovers"
+    ],
+    "real_snapshot_verified": false
+  }
+}
