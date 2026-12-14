@@ -1,13 +1,19 @@
-> Current Phase 5 update (deployed November 22, 2026; 395/395 hosted self-test, cross-team 393/395 and 111/111, live AC-10 passed): report data/generation, append-only audit log, shared contract 1.1.0 and 395 portable HTTP cases (157 Phase 3 + 196 Phase 4 + 42 Phase 5). See [Phase 5 implementation](docs/phase5-implementation.md) and [design requirements](docs/design-requirements.md).
->
-> Current Phase 4 pod update: 353 portable HTTP cases (157 original + 196 Phase 4), local OSV snapshot source and proposed contract changes. See [review/results](docs/phase4-pod-update.md), [source operations](docs/osv-snapshots.md) and [ADR](docs/adr-0001-osv-snapshots.md). No Phase 4 deployment is claimed.
+# ECE 30861 · CRA Vulnerability Response Service
 
-# ECE 30861 — CRA Phase 3 and Phase 4 service
+The [Phase 6 final report](docs/phase6/report.md) covers the complete system. Start with the [grader and operator runbook](docs/phase6/operations.md) to run the tester, or inspect the [December 13 evidence](docs/phase6/evidence/dec13) for release CI, live revisions and both pod sessions.
+
+## Earlier milestone records
+
+> Phase 5 update (deployed November 22, 2026; 395/395 hosted self-test, cross-team 393/395 and 111/111, live AC-10 passed): report data/generation, append-only audit log, shared contract 1.1.0 and 395 portable HTTP cases (157 Phase 3 + 196 Phase 4 + 42 Phase 5). See [Phase 5 implementation](docs/phase5-implementation.md) and [design requirements](docs/design-requirements.md).
+>
+> Phase 4 pod update: 353 portable HTTP cases (157 original + 196 Phase 4), local OSV snapshot source and proposed contract changes. See [review/results](docs/phase4-pod-update.md), [source operations](docs/osv-snapshots.md) and [ADR](docs/adr-0001-osv-snapshots.md). No Phase 4 deployment is claimed.
+
+## Phase 3 and Phase 4 service
 
 FastAPI + PostgreSQL + Docker release registration and CycloneDX JSON component
 ingestion, deterministic CVE matching and persistent incident/deadline tracking.
 The authoritative interface is [`docs/openapi.yaml`](docs/openapi.yaml);
-it and [`fixtures/`](fixtures/) are unchanged. Phase 5 reports/audit remain deferred.
+it and [`fixtures/`](fixtures/) are unchanged. At that milestone, report generation and auditing were planned for Phase 5.
 
 ## Current Phase 4 local increment — November 1, 2026
 

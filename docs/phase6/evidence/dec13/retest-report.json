@@ -1,0 +1,2012 @@
+{
+  "results": [
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac01_shared_release_cases"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac01_support_boundary[2026-11-01T00:00:00Z-supported]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac01_support_boundary[2026-11-01T23:59:59.999999Z-supported]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac01_support_boundary[2026-11-02T00:00:00Z-unsupported]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[product-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[product-True]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[product-None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[product-value3]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[version-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[version-False]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[version-None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[version-value7]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[support_end_date-1793491200]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[support_end_date-2026-11-01T00:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[support_end_date-2026-02-30]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_invalid_types_save_nothing[support_end_date-None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_missing_required_fields[product]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_missing_required_fields[version]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_malformed_json"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_duplicate_and_long_strings"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_requires_nonempty_user[None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_release_requires_nonempty_user[]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_unknown_release[]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_unknown_release[/components]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac02_shared_25_components_are_isolated"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-malformed]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-plaintext]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-empty_body]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-invalid_encoding]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-root_null]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-root_array]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-root_number]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-bomFormat]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-specVersion]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-missing_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-missing_name]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-missing_version]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-wrong_version_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-wrong_components_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-null_component]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-invalid_nested_child]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-wrong_nested_components_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[empty-unsupported_spec_version]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-malformed]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-plaintext]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-empty_body]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-invalid_encoding]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-root_null]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-root_array]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-root_number]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-bomFormat]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-specVersion]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-missing_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-missing_name]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-missing_version]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-wrong_version_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-wrong_components_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-null_component]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-invalid_nested_child]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-wrong_nested_components_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_invalid_sbom_never_changes_inventory[preserve-existing-unsupported_spec_version]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_sbom_requires_json_media_type"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_stores_nothing"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_sbom_requires_nonempty_user[None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_sbom_requires_nonempty_user[]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[malformed]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[plaintext]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[empty_body]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[invalid_encoding]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[root_null]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[root_array]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[root_number]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[bomFormat]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[specVersion]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[missing_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[missing_name]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[missing_version]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[wrong_version_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[wrong_components_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[null_component]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[invalid_nested_child]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[wrong_nested_components_type]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unknown_release_precedes_invalid_body[unsupported_spec_version]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac02_nested_inventory_counts_isolation_and_replacement[1.4]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac02_nested_inventory_counts_isolation_and_replacement[1.5]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac02_nested_inventory_counts_isolation_and_replacement[1.6]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.4-empty-0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.4-empty-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.4-empty-2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.4-preserve-existing-0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.4-preserve-existing-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.4-preserve-existing-2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.5-empty-0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.5-empty-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.5-empty-2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.5-preserve-existing-0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.5-preserve-existing-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.5-preserve-existing-2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.6-empty-0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.6-empty-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.6-empty-2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.6-preserve-existing-0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.6-preserve-existing-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_missing_nested_version_is_atomic[1.6-preserve-existing-2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unsupported_spec_versions_are_atomic[empty-1.2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unsupported_spec_versions_are_atomic[empty-1.3]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unsupported_spec_versions_are_atomic[empty-1.7]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unsupported_spec_versions_are_atomic[empty-2.0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unsupported_spec_versions_are_atomic[preserve-existing-1.2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unsupported_spec_versions_are_atomic[preserve-existing-1.3]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unsupported_spec_versions_are_atomic[preserve-existing-1.7]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_ac03_unsupported_spec_versions_are_atomic[preserve-existing-2.0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_sbom_replacement_is_idempotent"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_concurrent_replacements_do_not_merge"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[True]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[1793491200_0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[1793491200.5]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[invalid_clock_input4]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[invalid_clock_input5]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[invalid]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[1793491200_1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[1793491200000]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01 12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01_12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00:00+0200]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00:00+02]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00:00+24:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00:00+00:60]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T24:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:60:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00:61Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-02-30T12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-13-01T12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00:00,5Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00:00.Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[ 2026-11-01T12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_invalid_clock_preserves_reference[2026-11-01T12:00:00Z\\n]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01T23:59:59Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01t23:59:59z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01T23:59:59+00:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01T23:59:59-00:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-02T01:00:00+02:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01T20:30:00-05:30]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-02T01:15:00+05:45]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01T12:00:00+23:59]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01T12:00:00-23:59]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01T23:59:59.1Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01T23:59:59.123456+02:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2026-11-01T23:59:59.123456789Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_clock_aware_input_uses_utc_date[2028-02-29T23:59:59Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_api.py::test_reset_is_repeatable_and_clears_inventory"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[3]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_five_cves_exact_precision_recall_grouping_and_latency[4]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_support_group_uses_current_utc_clock"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_known_unaffected_unknown_and_outage_are_distinct"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_invalid_source_configuration_preserves_previous_records[body0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_invalid_source_configuration_preserves_previous_records[body1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_invalid_source_configuration_preserves_previous_records[body2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_invalid_source_configuration_preserves_previous_records[body3]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_invalid_source_configuration_preserves_previous_records[body4]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_invalid_source_configuration_preserves_previous_records[body5]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_invalid_source_configuration_preserves_previous_records[body6]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_invalid_source_configuration_preserves_previous_records[body7]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_explicit_empty_records_and_reset_restore_available_empty_source"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_create_read_preserves_awareness_actor_classification_rationale[mandatory]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_create_read_preserves_awareness_actor_classification_rationale[voluntary]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_incident_fields[classification-None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_incident_fields[classification-unknown]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_incident_fields[classification-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_incident_fields[rationale-None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_incident_fields[rationale-]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_incident_fields[rationale- \\n]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_incident_fields[rationale-2]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_incident_fields[cve_id-123]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_missing_incident_fields[awareness_at]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_missing_incident_fields[classification]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_missing_incident_fields[rationale]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[True]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[1793491200_0]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[1793491200.5]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[invalid_clock_input4]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[invalid_clock_input5]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[invalid]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[1793491200_1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[1793491200000]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01 12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01_12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00:00+0200]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00:00+02]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00:00+24:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00:00+00:60]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T24:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:60:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00:61Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-02-30T12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-13-01T12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00:00,5Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00:00.Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[ 2026-11-01T12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_invalid_awareness_timestamp[2026-11-01T12:00:00Z\\n]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01T23:59:59Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01t23:59:59z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01T23:59:59+00:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01T23:59:59-00:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-02T01:00:00+02:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01T20:30:00-05:30]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-02T01:15:00+05:45]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01T12:00:00+23:59]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01T12:00:00-23:59]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01T23:59:59.1Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01T23:59:59.123456+02:00]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2026-11-01T23:59:59.123456789Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_aware_timestamp_normalized_to_utc[2028-02-29T23:59:59Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_exact_acceptance_sequence_and_independent_statuses"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unsubmitted_exact_clock_boundaries[-1-pending-early_warning-24]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unsubmitted_exact_clock_boundaries[-1-pending-vulnerability_notification-72]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unsubmitted_exact_clock_boundaries[-1-pending-final_report-336]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unsubmitted_exact_clock_boundaries[0-pending-early_warning-24]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unsubmitted_exact_clock_boundaries[0-pending-vulnerability_notification-72]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unsubmitted_exact_clock_boundaries[0-pending-final_report-336]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unsubmitted_exact_clock_boundaries[1-overdue-early_warning-24]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unsubmitted_exact_clock_boundaries[1-overdue-vulnerability_notification-72]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unsubmitted_exact_clock_boundaries[1-overdue-final_report-336]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_late_submissions_stay_overdue[early_warning-2026-11-02T00:00:01Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_late_submissions_stay_overdue[vulnerability_notification-2026-11-04T00:00:01Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_late_submissions_stay_overdue[final_report-2026-11-15T00:00:01Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_rollover_and_offsets[2026-12-31T23:30:00-02:00-2027-01-02T01:30:00Z-2027-01-04T01:30:00Z-2027-01-01T01:30:00Z-2027-01-15T01:30:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_rollover_and_offsets[2028-02-28T12:00:00Z-2028-02-29T12:00:00Z-2028-03-02T12:00:00Z-2028-02-28T12:00:00Z-2028-03-13T12:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_rollover_and_offsets[2026-01-30T00:00:00Z-2026-01-31T00:00:00Z-2026-02-02T00:00:00Z-2026-01-30T00:00:00Z-2026-02-13T00:00:00Z]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[None-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[None-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[True-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[True-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[1793491200_0-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[1793491200_0-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[1793491200.5-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[1793491200.5-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[invalid_clock_input4-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[invalid_clock_input4-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[invalid_clock_input5-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[invalid_clock_input5-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[invalid-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[invalid-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[1793491200_1-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[1793491200_1-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[1793491200000-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[1793491200000-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[-1-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[-1-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01 12:00:00Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01 12:00:00Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01_12:00:00Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01_12:00:00Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00+0200-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00+0200-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00+02-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00+02-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00+24:00-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00+24:00-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00+00:60-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00+00:60-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T24:00:00Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T24:00:00Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:60:00Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:60:00Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:61Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:61Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-02-30T12:00:00Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-02-30T12:00:00Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-13-01T12:00:00Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-13-01T12:00:00Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00,5Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00,5Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00.Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00.Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[ 2026-11-01T12:00:00Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[ 2026-11-01T12:00:00Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00Z\\n-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_mutation_timestamp[2026-11-01T12:00:00Z\\n-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_submission_stages[None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_submission_stages[]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_submission_stages[notification]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_submission_stages[72h]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_invalid_submission_stages[72]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_missing_fix_and_duplicate_submissions_are_rejected_without_overwrite"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_unknown_incident_operations_and_missing_headers"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_overflow_is_rejected_without_corrupting_incident"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_reset_removes_incidents_and_submissions"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_purl_identity_ignores_qualifiers_subpaths_but_not_versions[pkg:generic/alpha@1?arch=x#src/file-pkg:generic/alpha@1-True]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_purl_identity_ignores_qualifiers_subpaths_but_not_versions[pkg:generic/alpha@1-pkg:generic/alpha@1?arch=y#other-True]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_purl_identity_ignores_qualifiers_subpaths_but_not_versions[pkg:generic/alpha@1?arch=x-pkg:generic/alpha@2?arch=x-False]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac04_purl_identity_ignores_qualifiers_subpaths_but_not_versions[None-pkg:generic/alpha@1-False]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac05_replacement_and_reset_restore_available_empty_records"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_malformed_incident_cve_is_invalid_request[abc]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_malformed_incident_cve_is_invalid_request[CVE-26-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_malformed_incident_cve_is_invalid_request[cve-2026-1]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_malformed_incident_cve_is_invalid_request[CVE-2026-x]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_malformed_incident_cve_is_invalid_request[]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_malformed_incident_cve_is_invalid_request[CVE-2026-1\\n]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac06_incident_cve_needs_format_only_even_when_source_is_down"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_timestamps_before_awareness_are_rejected_atomically[patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_timestamps_before_awareness_are_rejected_atomically[submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01t23:59:59z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01t23:59:59z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59+00:00-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59+00:00-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59-00:00-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59-00:00-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-02T01:00:00+02:00-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-02T01:00:00+02:00-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T20:30:00-05:30-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T20:30:00-05:30-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-02T01:15:00+05:45-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-02T01:15:00+05:45-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T12:00:00+23:59-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T12:00:00+23:59-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T12:00:00-23:59-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T12:00:00-23:59-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59.1Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59.1Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59.123456+02:00-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59.123456+02:00-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59.123456789Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2026-11-01T23:59:59.123456789Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2028-02-29T23:59:59Z-patch]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_aware_mutation_times_normalize_microseconds[2028-02-29T23:59:59Z-submission]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_future_fix_replacement_and_voluntary_stages"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase4_api.py::test_ac07_concurrent_duplicate_submissions_have_one_winner"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_complete_case_has_every_field_and_no_missing_fields"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_incomplete_case_lists_exactly_the_two_missing_72h_fields"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_stage_without_data_lists_every_required_field"
+    },
+    {
+      "message": "api = <conftest.Api object at 0x7fbd6e5b5790>, value = None\n\n    @pytest.mark.parametrize(\n        \"value\",\n        [None, \"\", \"   \", \"\\t\\n\"],\n        ids=[\"null\", \"empty\", \"spaces\", \"whitespace\"],\n    )\n    def test_ac08_blank_or_null_required_string_is_missing(api, value):\n        identifier = incident(api)\n        data = dict(STAGE_FIELDS[\"final_report\"], severity=value)\n        report = put_report(api, identifier, \"final_report\", data)\n        assert report[\"missing_fields\"] == [\"severity\"]\n        # Fail (not crash) if the field is dropped from data instead of stored as sent.\n>       assert report[\"data\"].get(\"severity\", \"<absent>\") == value\nE       AssertionError: assert '<absent>' == None\nE        +  where '<absent>' = <built-in method get of dict object at 0x7fbd6a8e34c0>('severity', '<absent>')\nE        +    where <built-in method get of dict object at 0x7fbd6a8e34c0> = {'corrective_measure_details': 'Firmware 2.4.2 replaces the parser', 'impact': 'Remote code execution on exposed devices', 'malicious_actor_information': 'Unknown actor', 'vulnerability_description': 'Heap overflow in parser'}.get\n\ncra-service/test_phase5_api.py:141: AssertionError",
+      "outcome": "fail",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[null]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[empty]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[spaces]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[whitespace]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_empty_or_null_member_states_is_missing"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_optional_fields_are_never_missing"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_put_replaces_the_whole_stage"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[early_warning-body0-severity]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[vulnerability_notification-body1-member_states]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[final_report-body2-sensitivity]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[final_report-body3-colour]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[final_report-body4-severity]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[final_report-body5-severity]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[final_report-body6-impact]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[early_warning-body7-member_states]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[early_warning-body8-member_states]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_bad_field_returns_400_naming_it_and_stores_nothing[early_warning-body9-member_states]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_non_object_or_invalid_json_body_is_400[array]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_non_object_or_invalid_json_body_is_400[string]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_non_object_or_invalid_json_body_is_400[null]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_non_object_or_invalid_json_body_is_400[malformed]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_non_object_or_invalid_json_body_is_400[not-utf8]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_non_object_or_invalid_json_body_is_400[empty]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_check_order_header_then_incident_then_stage_then_body"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_get_stores_and_audits_nothing_and_uses_the_clock"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_voluntary_incident_and_final_report_before_fix_are_allowed"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_reset_removes_report_data"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac09_every_change_is_logged_chronologically_with_user_and_clock"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac09_equal_timestamps_keep_recording_order"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac09_failures_reads_and_test_controls_record_nothing"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac09_audit_entries_cannot_be_edited_or_deleted[PATCH]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac09_audit_entries_cannot_be_edited_or_deleted[DELETE]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_ac09_reset_clears_the_audit_log"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_q7_cyclonedx_media_types_are_accepted[application/vnd.cyclonedx+json]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_q7_cyclonedx_media_types_are_accepted[application/vnd.cyclonedx+json; charset=utf-8]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_q7_cyclonedx_media_types_are_accepted[Application/JSON]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_q7_other_or_missing_content_type_is_400[None]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_q7_other_or_missing_content_type_is_400[text/plain]"
+    },
+    {
+      "message": "All assertions matched expected behavior.",
+      "outcome": "pass",
+      "test_id": "cra-service/test_phase5_api.py::test_q7_other_or_missing_content_type_is_400[application/xml]"
+    }
+  ],
+  "coverage": {
+    "code": {
+      "basis": "Executable source lines in the function bodies of the service code in app/ (all of app/ except the backup command, the /test harness, functions that run only at startup, and def lines; see app/line_coverage.py) that ran for project requests since this session's POST /test/setup, measured at runtime with sys.monitoring. Requests carry no session id, so requests made for a session set up later, while this one was open, count too.",
+      "total": 698,
+      "covered": 643
+    },
+    "system": {
+      "basis": "Pod Phase 2 Q4.1 AC-01\u2013AC-10; coverage means all mapped scenario inputs dispatched, irrespective of pass/fail. AC-10 requires an owner restart between two sessions (pod Phase 5 Q6) and is checked separately by scripts/check_ac10_restart.py; manual review is not claimed.",
+      "total": 10,
+      "covered": 9,
+      "criteria": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09"
+      ]
+    },
+    "component": {
+      "basis": "Pod Phase 2 sections 2/7 list capabilities and implementation choices, but no shared component denominator and exercise rules; unavailable",
+      "total": null,
+      "reason": "Pod Phase 2 sections 2/7 list capabilities and implementation choices, but no shared component denominator and exercise rules; unavailable",
+      "status": "unavailable",
+      "covered": null,
+      "percent": null
+    }
+  },
+  "session_id": "f3c24266-877b-43fe-aa6a-b3fbee64a34e",
+  "target_url": "http://136.116.160.182:8080"
+}

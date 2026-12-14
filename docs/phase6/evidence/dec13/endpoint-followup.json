@@ -1,0 +1,26 @@
+[
+  {
+    "url": "http://136.116.160.182:8080/health",
+    "status": 200,
+    "body": "{\"status\":\"ok\",\"commit\":\"cdf86de16366e5bc32e613d8997dd12f47b266c9\",\"source_mode\":\"available\"}",
+    "utc": "2026-12-14T00:28:31.937218+00:00"
+  },
+  {
+    "url": "http://136.116.160.182:8080/test/report?session_id=041d8c0d-0752-4bf6-a6ff-8ce41d5522a4",
+    "status": 404,
+    "body": "{\"message\":\"unknown session 041d8c0d-0752-4bf6-a6ff-8ce41d5522a4\",\"source\":\"system\"}",
+    "utc": "2026-12-14T00:28:31.935676+00:00"
+  },
+  {
+    "url": "https://cra-phase3-api-456725640364.us-central1.run.app/health/ready",
+    "status": 200,
+    "body": "{\"status\":\"ready\"}",
+    "utc": "2026-12-14T00:28:32.018588+00:00"
+  },
+  {
+    "url": "http://136.116.160.182:8081/test",
+    "status": 200,
+    "body": "{\"service\":\"ReleaseGate\",\"role\":\"tester\",\"description\":\"ReleaseGate tester. setup prepares the system at target_url through its /test/setup; run executes AC-01..AC-09 against its project API over HTTP and returns one suite report with results and coverage; report returns that stored report.\",\"endpoints\":{\"setup\":\"POST /test/setup\",\"run\":\"POST /test/run\",\"report\":\"GET /test/report?session_id=<id>\"}}",
+    "utc": "2026-12-14T00:28:31.937065+00:00"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "url": "http://136.116.160.182:8080/health",
+    "utc": "2026-12-14T00:26:35.878413+00:00",
+    "status": 200,
+    "body": "{\"status\":\"ok\",\"commit\":\"0b6b5b7878f960e8e7ead3e13897f842c7f9edf7\",\"source_mode\":\"available\"}"
+  },
+  {
+    "url": "http://136.116.160.182:8081/health",
+    "utc": "2026-12-14T00:26:35.867711+00:00",
+    "status": 200,
+    "body": "{\"status\":\"ok\"}"
+  },
+  {
+    "url": "https://cra-phase3-tester-456725640364.us-central1.run.app/health/ready",
+    "utc": "2026-12-14T00:26:41.633223+00:00",
+    "status": 200,
+    "body": "{\"status\":\"ready\"}"
+  },
+  {
+    "url": "https://cra-phase3-api-456725640364.us-central1.run.app/health/ready",
+    "utc": "2026-12-14T00:26:50.911531+00:00",
+    "error": "HTTPSConnectionPool(host='cra-phase3-api-456725640364.us-central1.run.app', port=443): Read timed out. (read timeout=15)"
+  },
+  {
+    "url": "https://cra-phase3-tester-456725640364.us-central1.run.app/test",
+    "utc": "2026-12-14T00:26:41.578430+00:00",
+    "status": 200,
+    "body": "{\"service\":\"Team 2 CRA\",\"role\":\"tester\",\"enabled\":true,\"endpoints\":{\"setup\":\"POST /test/setup\",\"report\":\"GET /test/report?session_id=...\",\"run\":\"POST /test/run\"}}"
+  },
+  {
+    "url": "http://136.116.160.182:8080/test",
+    "utc": "2026-12-14T00:26:35.876377+00:00",
+    "status": 200,
+    "body": "{\"service\":\"ReleaseGate\",\"role\":\"system\",\"description\":\"ReleaseGate system under test. setup resets all data and prepares the session; report returns the session's code coverage.\",\"endpoints\":{\"setup\":\"POST /test/setup\",\"report\":\"GET /test/report?session_id=<id>\"}}"
+  }
+]

@@ -1,6 +1,6 @@
 # Team 2 operations and grader runbook
 
-Team 2, Pod J · December 4, 2026 · shared CRA API 1.1.0 · course test interface 0.4.2
+Team 2, Pod J · December 13, 2026 · shared CRA API 1.1.0 · course test interface 0.4.2
 
 ## Identify the system
 
@@ -58,7 +58,7 @@ The [configuration](../../deploy/grading-config.json) records `DATABASE_URL`'s d
 1. Use the green, reviewed commit and record the currently serving revision and digest of **each** service. Drain testing for the rollout. Export the commit to separate clean build contexts so Cloud Build receives exactly that source. Build the system with [cloudbuild-grading.yaml](../../cloudbuild-grading.yaml) and the tester with [cloudbuild-tester.yaml](../../cloudbuild-tester.yaml). Both image tags must carry the actual commit SHA. The ordinary production image lacks the grading coverage dependency.
 2. Resolve the produced digests in Artifact Registry. Run `python scripts/prepare_grading_deployment.py --system-digest "$SYSTEM_DIGEST" --tester-digest "$TESTER_DIGEST"` (each value is `sha256:` plus 64 hex digits). Inspect the generated no-traffic commands against the current [limits](limits.md), service identities, Cloud SQL attachment and Secret Manager references. Preserve databases and secrets. Use distinct revision tags if an existing tag is needed for rollback.
 3. Stage the system, inspect startup logs, GET the candidate's `/test` and `/health/ready`, and confirm its role. Stage the tester and repeat. A tag isolates routing only; both revisions can access the same grading database. In an agreed window run the course lifecycle, inspect the result counts and verify AC-10 with the owner. Promote the verified pair by revision name and confirm where 100% of traffic actually goes. During rollback drain runs, restore the saved working tester/system pair, recheck readiness and retain the SQL data.
-4. Record commit tags, image digests, serving revisions, UTC times, target URL, session IDs and CI run link. Team 2 updated and reread [Endpoints!H25](https://docs.google.com/spreadsheets/d/1bTCN3IdCcOPDYIAh7nG7WKNnv9WaAfbdkWfnnK97HL4/edit#gid=508969597&range=H25) on December 4. The entry now gives the 1,800 s batch budget, 1,900 s tester HTTP timeout and 1,950 s client allowance. The saved deployment template allows only Team 2 by default, while the live tester also allowed the registered Team 6 origin on the final inspection. Check with the operator before redeploying from that template.
+4. Record commit tags, image digests, serving revisions, UTC times, target URL, session IDs and CI run link. Team 2 updated and reread [Endpoints!H25](https://docs.google.com/spreadsheets/d/1bTCN3IdCcOPDYIAh7nG7WKNnv9WaAfbdkWfnnK97HL4/edit#gid=508969597&range=H25) on December 4. The entry now gives the 1,800 s batch budget, 1,900 s tester HTTP timeout and 1,950 s client allowance. The submission’s deployment template includes both registered system origins. The renderer encodes the comma inside the allowlist as data. Confirm the exact two origins in the generated command and read back the candidate configuration before promotion. See the [December 13 traffic and configuration record](evidence/dec13/live-revisions.json).
 
 ## Interpret a slow or failed request
 

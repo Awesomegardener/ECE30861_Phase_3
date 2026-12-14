@@ -1,0 +1,17 @@
+Team 6 — we ran Team 2’s hosted 395-case tester against your system on port 8080 twice on December 13, Eastern time.
+
+Stable run, about 7:29 p.m. ET: 394 passed, 1 failed, 0 errors, 0 skipped.
+Session: f3c24266-877b-43fe-aa6a-b3fbee64a34e
+Report: https://cra-phase3-tester-456725640364.us-central1.run.app/test/report?session_id=f3c24266-877b-43fe-aa6a-b3fbee64a34e
+Your /health returned cdf86de16366e5bc32e613d8997dd12f47b266c9 before and after this run. Can you confirm which revision you are submitting? Your note identified 28c0281.
+
+The sole failing case was cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[null]. We sent final-report severity as JSON null. Both systems list severity in missing_fields. Our test also expects the response’s data object to retain the supplied key with value null. Your response omitted the key. Can we agree on an explicit example for the report contract? We are recording the serialization behavior as a specification ambiguity pending a pod decision.
+
+First run: 393 passed, 1 failed, 1 communication error, 0 skipped.
+Session: 041d8c0d-0752-4bf6-a6ff-8ce41d5522a4
+Report: https://cra-phase3-tester-456725640364.us-central1.run.app/test/report?session_id=041d8c0d-0752-4bf6-a6ff-8ce41d5522a4
+The same null case failed. In cra-service/test_phase5_api.py::test_q7_other_or_missing_content_type_is_400[application/xml], the invalid upload returned the expected 400. The subsequent GET of the component list received connection refused. That entire case passed on the second run. The separate missing-Content-Type case passed both times.
+
+Our reading of interface 0.4.2 is one setup/session, one run and a retrievable per-case report. A completed run returns HTTP 200 even with a failed assertion. Coverage is separate from passing, and unavailable counts are null. Your stable run reported 643/698 eligible source lines. Our portable suite dispatches AC-01–09. AC-10 requires a coordinated actual restart and is evidenced separately.
+
+For the reverse pairing, our system is https://cra-phase3-api-456725640364.us-central1.run.app and our tester is https://cra-phase3-tester-456725640364.us-central1.run.app. Please coordinate the reset window with us before starting. If you already ran it, please send the suite and target revisions, session ID or stored report, pass/fail/error/skip counts and each non-pass case. Please also send the session or restart evidence for your reported AC-01–10 self-run so we can cite it accurately.

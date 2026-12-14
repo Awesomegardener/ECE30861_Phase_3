@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": [
+    "six concurrent initializers on empty schema",
+    "legacy VARCHAR upgrade and repeat startup preserve all rows/timestamps",
+    "TEXT schema startup avoids exclusive ALTER locks",
+    "bounded advisory-lock timeout and subsequent recovery",
+    "readiness connection is read-only, UTC and timeout bounded",
+    "incompatible schema fails closed; DDL rolls back and advisory lock releases"
+  ],
+  "created_test_databases_retained": [
+    "cra_startup_concurrent_27d8bcc886",
+    "cra_startup_legacy_4586ac8aaa",
+    "cra_startup_incompatible_ba544a8127"
+  ]
+}

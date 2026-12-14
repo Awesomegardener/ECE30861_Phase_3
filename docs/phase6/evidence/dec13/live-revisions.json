@@ -1,0 +1,61 @@
+{
+  "utc": "2026-12-14T00:29:05.051135+00:00",
+  "services": [
+    {
+      "service": "cra-phase3-api",
+      "traffic": [
+        {
+          "revision": "cra-phase3-api-00009-tx4",
+          "percent": 100,
+          "image": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-api-grading@sha256:67a094f3353995af5b2f8ff97a0fd2e37cf348ad700788ed1c279913427b77f1",
+          "digest": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-api-grading@sha256:67a094f3353995af5b2f8ff97a0fd2e37cf348ad700788ed1c279913427b77f1",
+          "tags": [],
+          "timeout_s": 900,
+          "concurrency": 8,
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          },
+          "scaling": {
+            "autoscaling.knative.dev/maxScale": "1"
+          },
+          "config": {
+            "AUTOGRADER_APPROVED_TARGETS": "http://127.0.0.1:8080",
+            "AUTOGRADER_RUN_TIMEOUT_SECONDS": "600",
+            "VULNERABILITY_SOURCE": "fixture"
+          }
+        }
+      ]
+    },
+    {
+      "service": "cra-phase3-tester",
+      "traffic": [
+        {
+          "revision": "cra-phase3-tester-00013-cw7",
+          "percent": 100,
+          "image": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-tester@sha256:698e5d0decefeec79140e3b2945bc0512f9f26d516495750cb52be4b12b1fc9d",
+          "digest": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-tester@sha256:698e5d0decefeec79140e3b2945bc0512f9f26d516495750cb52be4b12b1fc9d",
+          "tags": [],
+          "timeout_s": 1900,
+          "concurrency": 4,
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          },
+          "scaling": {
+            "autoscaling.knative.dev/maxScale": "1"
+          },
+          "config": {
+            "AUTOGRADER_APPROVED_TARGETS": "https://cra-phase3-api-456725640364.us-central1.run.app,http://136.116.160.182:8080",
+            "AUTOGRADER_RUN_TIMEOUT_SECONDS": "1800",
+            "AUTOGRADER_SETUP_TIMEOUT_SECONDS": "60"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "run": "https://github.com/Awesomegardener/ECE30861_Phase_3/actions/runs/48883268960",
+  "sha": "9c75c34d44c825e0c1adce447081eba078ce0df2",
+  "date": "2026-12-11T21:50:51Z",
+  "conclusion": "success",
+  "artifacts": {
+    "autograder-results": {
+      "sha256": "3e670b7326dcd6cd287f8f6f9b696d6ff7ff41813667009610776622baa13dd7",
+      "junit": {
+        "autograder/http-results.xml": {
+          "tests": "8",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "4",
+          "time": "65.329",
+          "timestamp": "2026-12-11T21:51:41.766823+00:00"
+        },
+        "contract-live/results.xml": {
+          "tests": "9",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "time": "204.279",
+          "timestamp": "2026-12-11T21:54:12.379693+00:00"
+        }
+      },
+      "reports": {
+        "autograder/tester-report.json": {
+          "session_id": "7d380a8b-2e42-4ee4-8d2e-0a73711b4c9e",
+          "target_url": "http://api:8080",
+          "counts": {
+            "pass": 395
+          },
+          "coverage": {
+            "code": {
+              "basis": "Source instrumentation unavailable on this system instance",
+              "total": null,
+              "reason": "Source instrumentation unavailable on this system instance",
+              "status": "unavailable",
+              "covered": null,
+              "percent": null
+            },
+            "component": {
+              "covered": null,
+              "total": null,
+              "basis": "Pod Phase 2 sections 2/7 list capabilities and implementation choices, but no shared component denominator and exercise rules; unavailable",
+              "status": "unavailable",
+              "percent": null,
+              "reason": "Pod Phase 2 sections 2/7 list capabilities and implementation choices, but no shared component denominator and exercise rules; unavailable"
+            },
+            "system": {
+              "covered": 9,
+              "total": 10,
+              "basis": "Pod Phase 2 Q4.1 AC-01\u2013AC-10; coverage means all mapped scenario inputs dispatched, irrespective of pass/fail. AC-10 requires an owner restart between two sessions (pod Phase 5 Q6) and is checked separately by scripts/check_ac10_restart.py; manual review is not claimed.",
+              "criteria": [
+                "AC-01",
+                "AC-02",
+                "AC-03",
+                "AC-04",
+                "AC-05",
+                "AC-06",
+                "AC-07",
+                "AC-08",
+                "AC-09"
+              ]
+            }
+          }
+        },
+        "contract-live/tester-report.json": {
+          "session_id": "9d10e458-4afe-4480-acda-03acf667923b",
+          "target_url": "https://cra-phase3-api-456725640364.us-central1.run.app",
+          "counts": {
+            "pass": 395
+          },
+          "coverage": {
+            "code": {
+              "covered": 359,
+              "total": 964,
+              "basis": "Executable Python source statements in the 8 CRA domain files (main.py, sbom_validation.py, timestamps.py, phase4.py, purl_matching.py, osv_source.py, audit.py, reports.py); project HTTP requests since this session's setup, including /api/v1 test controls. Startup, adapter setup/report and health execution excluded.",
+              "provenance": {
+                "session_id": "9d10e458-4afe-4480-acda-03acf667923b",
+                "instance_id": "c27db4068c824e199e27e192e3796b85",
+                "source_sha256": {
+                  "cra-service/main.py": "c978b45799da1077079acb0df6d320eb2c01271665544823d6d775e2ba00ed9f",
+                  "cra-service/sbom_validation.py": "68d5f9544f4ad2274d7cb9e646c17f7e822d1da0aeb089b26c1d809ad885ac8a",
+                  "cra-service/timestamps.py": "e170fe11f320e3990e3d739a7e59824e29549d3d32c7bd47584071876f22608c",
+                  "cra-service/phase4.py": "b19a8ba5ff7c8627280d08e74150a44ec94fa719fe864d913ae323e29c4a2721",
+                  "cra-service/purl_matching.py": "fd359507bbcf45c4d188edcfa348d94f46f05723548b28bf956caa3d42ceeb07",
+                  "cra-service/osv_source.py": "6c6084c56e81635afa032a3391edbab8d8be059995325d425c708cdb64380940",
+                  "cra-service/audit.py": "e9f484a98e055830151f2ca139048b4b3ffce48cfe392f7bf4f39aee4495807a",
+                  "cra-service/reports.py": "eac4b0a498ecaca677aa791d9dd5460507a536f2835d6a2a21e83ef0302deef6"
+                }
+              }
+            },
+            "component": {
+              "covered": null,
+              "total": null,
+              "basis": "Pod Phase 2 sections 2/7 list capabilities and implementation choices, but no shared component denominator and exercise rules; unavailable",
+              "status": "unavailable",
+              "percent": null,
+              "reason": "Pod Phase 2 sections 2/7 list capabilities and implementation choices, but no shared component denominator and exercise rules; unavailable"
+            },
+            "system": {
+              "covered": 9,
+              "total": 10,
+              "basis": "Pod Phase 2 Q4.1 AC-01\u2013AC-10; coverage means all mapped scenario inputs dispatched, irrespective of pass/fail. AC-10 requires an owner restart between two sessions (pod Phase 5 Q6) and is checked separately by scripts/check_ac10_restart.py; manual review is not claimed.",
+              "criteria": [
+                "AC-01",
+                "AC-02",
+                "AC-03",
+                "AC-04",
+                "AC-05",
+                "AC-06",
+                "AC-07",
+                "AC-08",
+                "AC-09"
+              ]
+            },
+            "model": {
+              "covered": 9,
+              "total": 10,
+              "basis": "Team 2 design requirements phase5-1; mapping in docs/design-requirements.md. A requirement counts when every mapped test executed, irrespective of pass/fail.",
+              "requirements": [
+                "DR-01",
+                "DR-02",
+                "DR-03",
+                "DR-04",
+                "DR-05",
+                "DR-06",
+                "DR-07",
+                "DR-08",
+                "DR-09"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "phase3-results": {
+      "sha256": "04c3bd0c1d8146cf57eda7af45de68e9f1ca719884e4eb0be25eabb4bc633d0e",
+      "junit": {
+        "results.xml": {
+          "tests": "758",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "time": "61.500",
+          "timestamp": "2026-12-11T21:51:41.242062+00:00"
+        }
+      },
+      "reports": {},
+      "restart": "AC-10 passed: 2 releases, 25 components, 1 incident, 3 stage reports and 8 audit events identical after restart"
+    }
+  }
+}

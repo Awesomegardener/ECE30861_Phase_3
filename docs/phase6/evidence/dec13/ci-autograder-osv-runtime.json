@@ -1,0 +1,254 @@
+{
+  "status": "passed",
+  "checks": [
+    "CLI imports raw OSV records with provenance; PyPI range excludes fixed version; known-empty and unknown differ",
+    "wrong hash, invalid schema and real SQL failure cannot partially activate a snapshot",
+    "stale source and unsupported Git comparisons return explicit 503, never empty/unknown",
+    "non-grading OSV database refuses resets and fixture injection; domain and snapshot rows survive",
+    "active snapshot/provenance and exact matching persist across API restart",
+    "real database connection failure returns sanitized source-unavailable 503 and recovers"
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/vulnerabilities/CVE-2026-10001/affected-releases",
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "VULNERABILITY_SOURCE_UNREACHABLE",
+          "message": "No OSV snapshot has been imported"
+        }
+      },
+      "utc": "2026-12-11T21:52:59.128232+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "status": 201,
+      "body": {
+        "release_id": "rel-01b3d6b6",
+        "product": "OSV runtime",
+        "version": "2.30.0",
+        "support_end_date": "2099-01-01",
+        "support_status": "supported"
+      },
+      "utc": "2026-12-11T21:52:59.141094+00:00"
+    },
+    {
+      "method": "PUT",
+      "path": "/releases/rel-01b3d6b6/sbom",
+      "status": 200,
+      "body": {
+        "release_id": "rel-01b3d6b6",
+        "component_count": 1
+      },
+      "utc": "2026-12-11T21:52:59.173604+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "status": 201,
+      "body": {
+        "release_id": "rel-db184dbe",
+        "product": "OSV runtime",
+        "version": "2.31.0",
+        "support_end_date": "2099-01-01",
+        "support_status": "supported"
+      },
+      "utc": "2026-12-11T21:52:59.186076+00:00"
+    },
+    {
+      "method": "PUT",
+      "path": "/releases/rel-db184dbe/sbom",
+      "status": 200,
+      "body": {
+        "release_id": "rel-db184dbe",
+        "component_count": 1
+      },
+      "utc": "2026-12-11T21:52:59.214999+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/vulnerabilities/CVE-2026-10001/affected-releases",
+      "status": 200,
+      "body": {
+        "cve_id": "CVE-2026-10001",
+        "supported": [
+          {
+            "release_id": "rel-01b3d6b6",
+            "product": "OSV runtime",
+            "version": "2.30.0",
+            "support_end_date": "2099-01-01",
+            "matched_components": [
+              {
+                "name": "requests",
+                "version": "2.30.0",
+                "purl": "pkg:pypi/requests@2.30.0?arch=any#source"
+              }
+            ]
+          }
+        ],
+        "unsupported": []
+      },
+      "utc": "2026-12-11T21:53:04.272895+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/vulnerabilities/CVE-2026-10002/affected-releases",
+      "status": 200,
+      "body": {
+        "cve_id": "CVE-2026-10002",
+        "supported": [],
+        "unsupported": []
+      },
+      "utc": "2026-12-11T21:53:04.291949+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/vulnerabilities/CVE-2026-99999/affected-releases",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "CVE_UNKNOWN",
+          "message": "CVE identifier is not known to the configured source"
+        }
+      },
+      "utc": "2026-12-11T21:53:04.307232+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/vulnerabilities/CVE-2026-99999/affected-releases",
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "VULNERABILITY_SOURCE_UNREACHABLE",
+          "message": "OSV snapshot is stale or freshness configuration is invalid"
+        }
+      },
+      "utc": "2026-12-11T21:53:26.789456+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/vulnerabilities/CVE-2026-10003/affected-releases",
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "VULNERABILITY_SOURCE_UNREACHABLE",
+          "message": "OSV record has unsupported matching details for this inventory"
+        }
+      },
+      "utc": "2026-12-11T21:53:32.030840+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/test/reset",
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "RESET_DISABLED",
+          "message": "Reset requires a disposable grading database"
+        }
+      },
+      "utc": "2026-12-11T21:53:34.639647+00:00"
+    },
+    {
+      "method": "PUT",
+      "path": "/test/vulnerability-source",
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "VULNERABILITY_SOURCE_UNREACHABLE",
+          "message": "Fixture source is disabled; configure a fresh OSV snapshot for production"
+        }
+      },
+      "utc": "2026-12-11T21:53:34.647482+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/releases/rel-01b3d6b6",
+      "status": 200,
+      "body": {
+        "release_id": "rel-01b3d6b6",
+        "product": "OSV runtime",
+        "version": "2.30.0",
+        "support_end_date": "2099-01-01",
+        "support_status": "supported"
+      },
+      "utc": "2026-12-11T21:53:34.664256+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/vulnerabilities/CVE-2026-10001/affected-releases",
+      "status": 200,
+      "body": {
+        "cve_id": "CVE-2026-10001",
+        "supported": [
+          {
+            "release_id": "rel-01b3d6b6",
+            "product": "OSV runtime",
+            "version": "2.30.0",
+            "support_end_date": "2099-01-01",
+            "matched_components": [
+              {
+                "name": "requests",
+                "version": "2.30.0",
+                "purl": "pkg:pypi/requests@2.30.0?arch=any#source"
+              }
+            ]
+          }
+        ],
+        "unsupported": []
+      },
+      "utc": "2026-12-11T21:53:45.362368+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/vulnerabilities/CVE-2026-10001/affected-releases",
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "VULNERABILITY_SOURCE_UNREACHABLE",
+          "message": "Vulnerability storage is unavailable"
+        }
+      },
+      "utc": "2026-12-11T21:53:45.474552+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/vulnerabilities/CVE-2026-10001/affected-releases",
+      "status": 200,
+      "body": {
+        "cve_id": "CVE-2026-10001",
+        "supported": [
+          {
+            "release_id": "rel-01b3d6b6",
+            "product": "OSV runtime",
+            "version": "2.30.0",
+            "support_end_date": "2099-01-01",
+            "matched_components": [
+              {
+                "name": "requests",
+                "version": "2.30.0",
+                "purl": "pkg:pypi/requests@2.30.0?arch=any#source"
+              }
+            ]
+          }
+        ],
+        "unsupported": []
+      },
+      "utc": "2026-12-11T21:53:45.595642+00:00"
+    }
+  ],
+  "active_snapshot": {
+    "snapshot_id": "osv-4de2ecef4e624a67a908032a26ac476d",
+    "source_url": "https://api.osv.dev/v1/vulns/CVE-2026-10001",
+    "scope": "synthetic-integration",
+    "content_sha256": "5dcea6c64a317aa167fa688f46b9cdcc69b782ca7426578b97ec7727ca7002a7",
+    "upstream_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "schema_sha256": "ec09a74d4c4f7bafd57ee76781f2104f873fc1113b3eb82f047b5a09ab651afb",
+    "fetched_at": "2026-12-11 21:52:56.619454+00:00",
+    "imported_at": "2026-12-11 21:53:34.406176+00:00",
+    "record_count": 2
+  },
+  "real_snapshot_verified": false
+}

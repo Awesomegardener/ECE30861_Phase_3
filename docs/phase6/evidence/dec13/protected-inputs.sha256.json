@@ -1,0 +1,8 @@
+{
+  "docs/openapi.yaml": "520056fd0b9544cff57354008b60f265eaf1a583042f682c1e0efe7b1d294ed7",
+  "fixtures/README.md": "3b641fbf1fe0fa3102d8d2e67709ac080e45aadb703f01bb4d2feda892219353",
+  "fixtures/releases.json": "8a2f6c43653aa495f98927526c560ad9067254a54df22587dfc60c3ff1327533",
+  "fixtures/sbom_25_components.json": "11c4d1a62c5c4564c589ffa45b8f21991f97f797911096e67b140950da6c6105",
+  "fixtures/sbom_source/requirements.in": "7c28881b6e86b546570f14fe73c52e7746d49a1ac59fb26a8ff91346dd3ab2e3",
+  "fixtures/sbom_source/requirements.txt": "2fece65e68d474ed2c10680b1c20621f4255f88dcc895d7da411a92b76de737a"
+}

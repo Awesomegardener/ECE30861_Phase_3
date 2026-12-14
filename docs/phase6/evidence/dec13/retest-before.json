@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-14T00:28:41.131609+00:00",
+  "health": {
+    "status": "ok",
+    "commit": "cdf86de16366e5bc32e613d8997dd12f47b266c9",
+    "source_mode": "available"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "check": "isolated databases and ordinary roles",
+    "passed": true
+  },
+  {
+    "check": "immutable terminal report and consumed run survive reset and tester restart",
+    "passed": true
+  },
+  {
+    "check": "incorrect reset approval refuses setup without deleting domain data",
+    "passed": true
+  }
+]

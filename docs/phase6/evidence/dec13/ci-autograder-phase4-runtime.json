@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "checks": [
+    "incident, submission, clock-derived deadlines and source survive API restart exactly",
+    "submission SQL failure rolls back, closes resources and exposes no exception details",
+    "concurrent duplicate returns 409; exactly three attributed stage records remain",
+    "real database rejects retained-name and mismatched test-source approval without mutation",
+    "valid long PURL ingestion and exact CVE matching preserved with a hash equality index"
+  ],
+  "target": "http://127.0.0.1:18086",
+  "incident_before_restart": {
+    "incident_id": "inc-f48914d9f31141c19d08825c4a443c36",
+    "cve_id": "CVE-2026-55",
+    "awareness_at": "2026-11-01T00:00:00Z",
+    "created_by": "phase4-runtime",
+    "classification": "mandatory",
+    "rationale": "Persistence oracle",
+    "fix_available_at": "2026-11-03T00:00:00Z",
+    "deadlines": {
+      "early_warning": {
+        "deadline_at": "2026-11-02T00:00:00Z",
+        "submitted_at": "2026-11-02T00:00:00Z",
+        "status": "met"
+      },
+      "vulnerability_notification": {
+        "deadline_at": "2026-11-04T00:00:00Z",
+        "submitted_at": null,
+        "status": "overdue"
+      },
+      "final_report": {
+        "deadline_at": "2026-11-17T00:00:00Z",
+        "submitted_at": null,
+        "status": "overdue"
+      }
+    }
+  },
+  "project": "cra-phase3-autograder-ci"
+}
