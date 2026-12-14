@@ -1,0 +1,33 @@
+{
+  "session_id": "87b1a9e0-f6e8-4cda-bca6-f99a3141cbc4",
+  "started_utc": "2026-12-14T01:01:46.681155+00:00",
+  "retrieved_utc": "2026-12-14T01:22:20.718463+00:00",
+  "target": "https://cra-phase3-api-456725640364.us-central1.run.app",
+  "tester": "https://cra-phase3-tester-456725640364.us-central1.run.app",
+  "source": "fee04efc903f2d2b81270025f81f677ca3817bba",
+  "results": {
+    "pass": 395
+  },
+  "coverage": {
+    "code": {
+      "covered": 356,
+      "total": 964
+    },
+    "model": {
+      "covered": 9,
+      "total": 10
+    },
+    "system": {
+      "covered": 9,
+      "total": 10
+    },
+    "component": {
+      "covered": null,
+      "total": null
+    }
+  },
+  "source_files_verified": 8,
+  "api_revision": "cra-phase3-api-00016-dis",
+  "tester_revision": "cra-phase3-tester-00018-kaz",
+  "report_url": "https://cra-phase3-tester-456725640364.us-central1.run.app/test/report?session_id=87b1a9e0-f6e8-4cda-bca6-f99a3141cbc4"
+}

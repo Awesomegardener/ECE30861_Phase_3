@@ -1,0 +1,85 @@
+{
+  "url": "https://github.com/Awesomegardener/ECE30861_Phase_3/actions/runs/49188230681",
+  "sha": "fee04efc903f2d2b81270025f81f677ca3817bba",
+  "conclusion": "success",
+  "artifacts": {
+    "phase3-results": {
+      "sha256": "0e67ff3359fc98f927c4eed3ee44f07631a2f866bae006cd09d9f4b3f476ada6",
+      "restart": "AC-10 passed: 2 releases, 25 components, 1 incident, 3 stage reports and 8 audit events identical after restart",
+      "operations": {
+        "total": 17,
+        "exchanges": 2214,
+        "invalid": 0,
+        "missing_or_extra": 0
+      },
+      "results.xml": {
+        "tests": "759",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "59.639"
+      }
+    },
+    "autograder-results": {
+      "sha256": "87d505ffe22ef3a07be4824331cc9dc697cf4a4dc8dd5922fdbaeb2e0f2e5695",
+      "autograder/http-results.xml": {
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "4",
+        "time": "47.550"
+      },
+      "autograder/tester-report.json": {
+        "session_id": "79c276fc-2cd2-4768-ad81-de35bf439e84",
+        "counts": {
+          "pass": 395
+        },
+        "coverage": {
+          "code": [
+            null,
+            null
+          ],
+          "component": [
+            null,
+            null
+          ],
+          "system": [
+            9,
+            10
+          ]
+        }
+      },
+      "contract-live/results.xml": {
+        "tests": "9",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "155.290"
+      },
+      "contract-live/tester-report.json": {
+        "session_id": "4ea608c0-1b38-4e01-a118-839299af75ea",
+        "counts": {
+          "pass": 395
+        },
+        "coverage": {
+          "code": [
+            359,
+            964
+          ],
+          "component": [
+            null,
+            null
+          ],
+          "system": [
+            9,
+            10
+          ],
+          "model": [
+            9,
+            10
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # ECE 30861 · CRA Vulnerability Response Service
 
-The [Phase 6 final report](docs/phase6/report.md) covers the complete system. Start with the [grader and operator runbook](docs/phase6/operations.md) to run the tester, or inspect the [December 13 evidence](docs/phase6/evidence/dec13) for release CI, live revisions and both pod sessions.
+The [Phase 6 final report](docs/phase6/report.md) covers the complete system. The [printable report](docs/phase6/report.pdf) includes supporting evidence. The [diagram PDFs](docs/phase6/figures) correspond to Q2.1, Q5.1, Q7.2 and Q9.1. Start with the [grader and operator runbook](docs/phase6/operations.md) to run the tester, or inspect the [December 13 evidence](docs/phase6/evidence/dec13) for release CI, live revisions, cross-team sessions and the final hosted self-test.
 
 ## Earlier milestone records
 

@@ -11,3 +11,6 @@ README.md text eol=lf
 cra-service/vendor/osv/schema.json text eol=lf
 cra-service/vendor/osv/SOURCE.json text eol=lf
 cra-service/vendor/osv/LICENSE text eol=lf
+
+# Preserve exported PDF figures and reports as binary documents.
+*.pdf binary

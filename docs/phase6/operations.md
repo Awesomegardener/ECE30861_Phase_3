@@ -2,6 +2,8 @@
 
 Team 2, Pod J · December 13, 2026 · shared CRA API 1.1.0 · course test interface 0.4.2
 
+Public grading deployment on December 13: both roles were built from fee04ef, promoted by revision, and passed a complete 395-case hosted run. [Serving revisions](evidence/dec13/final-deployment.json) · [Stored session](https://cra-phase3-tester-456725640364.us-central1.run.app/test/report?session_id=87b1a9e0-f6e8-4cda-bca6-f99a3141cbc4).
+
 ## Identify the system
 
 The registered [system](https://cra-phase3-api-456725640364.us-central1.run.app/docs) serves the domain API and the system role. The separate [tester](https://cra-phase3-tester-456725640364.us-central1.run.app/test) drives an approved system over HTTP. Both run in us-central1. The [deployment record](evidence/deployment.json) joins service traffic to a ready revision, image digest and Artifact Registry commit tag. The two services share a Cloud SQL instance. Application records live in `cra_grading` and test sessions in `cra_autograder`. A domain reset clears the former's grading state. The [data-flow diagram](data-flow.svg) shows the boundaries.

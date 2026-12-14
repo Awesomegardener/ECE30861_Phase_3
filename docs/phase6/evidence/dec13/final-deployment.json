@@ -1,0 +1,179 @@
+{
+  "source": "fee04efc903f2d2b81270025f81f677ca3817bba",
+  "project": "cra-vulnerability-service",
+  "region": "us-central1",
+  "started_utc": "2026-12-14T00:59:22.874593+00:00",
+  "roles": {
+    "system": {
+      "service": "cra-phase3-api",
+      "old": "cra-phase3-api-00009-tx4",
+      "old_digest": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-api-grading@sha256:67a094f3353995af5b2f8ff97a0fd2e37cf348ad700788ed1c279913427b77f1",
+      "public_url": "https://cra-phase3-api-456725640364.us-central1.run.app",
+      "initial_traffic": [
+        {
+          "revisionName": "cra-phase3-api-00008-yoq",
+          "tag": "autograder-review",
+          "url": "https://autograder-review---cra-phase3-api-2sn7vmtx4a-uc.a.run.app"
+        },
+        {
+          "revisionName": "cra-phase3-api-00009-tx4",
+          "percent": 100
+        },
+        {
+          "revisionName": "cra-phase3-api-00012-xaz",
+          "tag": "phase5-system",
+          "url": "https://phase5-system---cra-phase3-api-2sn7vmtx4a-uc.a.run.app"
+        }
+      ],
+      "build": "b0980d16-d99a-4a42-b688-72dbe21452a2",
+      "digest": "sha256:255473382d367f93363e133ed9dd23c1e7d7d2d57fe37edeaad4921d5e5b1b17",
+      "candidate": "cra-phase3-api-00016-dis",
+      "candidate_url": "https://p6-fee04ef---cra-phase3-api-2sn7vmtx4a-uc.a.run.app",
+      "candidate_checks": {
+        "/health/ready": {
+          "status": "ready"
+        },
+        "/test": {
+          "service": "Team 2 CRA",
+          "role": "system",
+          "enabled": true,
+          "endpoints": {
+            "setup": "POST /test/setup",
+            "report": "GET /test/report?session_id=..."
+          }
+        },
+        "utc": "2026-12-14T01:00:42.499231+00:00"
+      },
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      },
+      "concurrency": 8,
+      "timeout": 900,
+      "verified_db_bindings": true,
+      "approved_targets": "http://127.0.0.1:8080",
+      "final_traffic": [
+        {
+          "revisionName": "cra-phase3-api-00008-yoq",
+          "tag": "autograder-review",
+          "url": "https://autograder-review---cra-phase3-api-2sn7vmtx4a-uc.a.run.app"
+        },
+        {
+          "revisionName": "cra-phase3-api-00012-xaz",
+          "tag": "phase5-system",
+          "url": "https://phase5-system---cra-phase3-api-2sn7vmtx4a-uc.a.run.app"
+        },
+        {
+          "revisionName": "cra-phase3-api-00016-dis",
+          "tag": "p6-fee04ef",
+          "percent": 100,
+          "url": "https://p6-fee04ef---cra-phase3-api-2sn7vmtx4a-uc.a.run.app"
+        }
+      ],
+      "public_checks": {
+        "/health/ready": {
+          "status": "ready"
+        },
+        "/test": {
+          "service": "Team 2 CRA",
+          "role": "system",
+          "enabled": true,
+          "endpoints": {
+            "setup": "POST /test/setup",
+            "report": "GET /test/report?session_id=..."
+          }
+        },
+        "utc": "2026-12-14T01:01:40.858220+00:00"
+      }
+    },
+    "tester": {
+      "service": "cra-phase3-tester",
+      "old": "cra-phase3-tester-00013-cw7",
+      "old_digest": "us-central1-docker.pkg.dev/cra-vulnerability-service/cra-phase3/cra-tester@sha256:698e5d0decefeec79140e3b2945bc0512f9f26d516495750cb52be4b12b1fc9d",
+      "public_url": "https://cra-phase3-tester-456725640364.us-central1.run.app",
+      "initial_traffic": [
+        {
+          "revisionName": "cra-phase3-tester-00005-ded",
+          "tag": "autograder-review",
+          "url": "https://autograder-review---cra-phase3-tester-2sn7vmtx4a-uc.a.run.app"
+        },
+        {
+          "revisionName": "cra-phase3-tester-00008-kod",
+          "tag": "phase5-tester",
+          "url": "https://phase5-tester---cra-phase3-tester-2sn7vmtx4a-uc.a.run.app"
+        },
+        {
+          "revisionName": "cra-phase3-tester-00013-cw7",
+          "percent": 100
+        }
+      ],
+      "build": "1235f8f1-fcc7-4557-a40e-7b5adb957ecb",
+      "digest": "sha256:02e41b57e22fa97727bc95be8a7c7d6f9d57416524249d9834e7661b0bb5399e",
+      "candidate": "cra-phase3-tester-00018-kaz",
+      "candidate_url": "https://p6-fee04ef---cra-phase3-tester-2sn7vmtx4a-uc.a.run.app",
+      "candidate_checks": {
+        "/health/ready": {
+          "status": "ready"
+        },
+        "/test": {
+          "service": "Team 2 CRA",
+          "role": "tester",
+          "enabled": true,
+          "endpoints": {
+            "setup": "POST /test/setup",
+            "report": "GET /test/report?session_id=...",
+            "run": "POST /test/run"
+          }
+        },
+        "utc": "2026-12-14T01:01:01.443275+00:00"
+      },
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      },
+      "concurrency": 4,
+      "timeout": 1900,
+      "verified_db_bindings": true,
+      "approved_targets": "https://cra-phase3-api-456725640364.us-central1.run.app,http://136.116.160.182:8080",
+      "final_traffic": [
+        {
+          "revisionName": "cra-phase3-tester-00005-ded",
+          "tag": "autograder-review",
+          "url": "https://autograder-review---cra-phase3-tester-2sn7vmtx4a-uc.a.run.app"
+        },
+        {
+          "revisionName": "cra-phase3-tester-00008-kod",
+          "tag": "phase5-tester",
+          "url": "https://phase5-tester---cra-phase3-tester-2sn7vmtx4a-uc.a.run.app"
+        },
+        {
+          "revisionName": "cra-phase3-tester-00018-kaz",
+          "tag": "p6-fee04ef",
+          "percent": 100,
+          "url": "https://p6-fee04ef---cra-phase3-tester-2sn7vmtx4a-uc.a.run.app"
+        }
+      ],
+      "public_checks": {
+        "/health/ready": {
+          "status": "ready"
+        },
+        "/test": {
+          "service": "Team 2 CRA",
+          "role": "tester",
+          "enabled": true,
+          "endpoints": {
+            "setup": "POST /test/setup",
+            "report": "GET /test/report?session_id=...",
+            "run": "POST /test/run"
+          }
+        },
+        "utc": "2026-12-14T01:01:44.622300+00:00"
+      }
+    }
+  },
+  "promoted_utc": "2026-12-14T01:01:44.624101+00:00"
+}

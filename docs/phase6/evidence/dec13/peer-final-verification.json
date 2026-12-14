@@ -1,0 +1,50 @@
+{
+  "suite": "fee04efc903f2d2b81270025f81f677ca3817bba",
+  "peer": "cdf86de16366e5bc32e613d8997dd12f47b266c9",
+  "environment": "Local macOS loopback, disposable SQLite database, single Uvicorn worker, peer frozen uv.lock. Direct pytest, no public deployment or harness session.",
+  "started_at_utc": "2026-12-14T00:56:03.745592Z",
+  "finished_at_utc": "2026-12-14T00:56:08.347841Z",
+  "results": {
+    "pass": 395,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  "ac08_null_exchanges": [
+    {
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[null]",
+      "method": "POST",
+      "path": "/api/v1/test/reset",
+      "status": 204,
+      "requested_at_utc": "2026-12-14T00:56:07.897314Z",
+      "schema_validation": "passed"
+    },
+    {
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[null]",
+      "method": "PUT",
+      "path": "/api/v1/test/clock",
+      "status": 200,
+      "requested_at_utc": "2026-12-14T00:56:07.898726Z",
+      "schema_validation": "passed"
+    },
+    {
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[null]",
+      "method": "POST",
+      "path": "/api/v1/incidents",
+      "status": 201,
+      "requested_at_utc": "2026-12-14T00:56:07.899699Z",
+      "schema_validation": "passed"
+    },
+    {
+      "test_id": "cra-service/test_phase5_api.py::test_ac08_blank_or_null_required_string_is_missing[null]",
+      "method": "PUT",
+      "path": "/api/v1/incidents/{incidentId}/report-data/{stage}",
+      "status": 200,
+      "requested_at_utc": "2026-12-14T00:56:07.901518Z",
+      "schema_validation": "passed"
+    }
+  ],
+  "junit": "team2-on-peer-replica.xml",
+  "peer_live_record": "https://github.com/sanjayriram44/ReleaseGate/blob/cdf86de16366e5bc32e613d8997dd12f47b266c9/docs/test-reports/2026-12-13-deploy-full.md",
+  "peer_ci": "https://github.com/sanjayriram44/ReleaseGate/actions/runs/49184502174/job/151305417854"
+}
