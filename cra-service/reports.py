@@ -119,7 +119,7 @@ def generated_report(incident_id, stage, data, now):
         "incident_id": incident_id,
         "stage": stage,
         "generated_at": _stamp(now),
-        "data": data,
+        "data": {field: value for field, value in data.items() if value is not None},
         "missing_fields": missing_fields(stage, data),
     }
 

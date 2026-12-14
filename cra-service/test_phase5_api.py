@@ -137,8 +137,11 @@ def test_ac08_blank_or_null_required_string_is_missing(api, value):
     data = dict(STAGE_FIELDS["final_report"], severity=value)
     report = put_report(api, identifier, "final_report", data)
     assert report["missing_fields"] == ["severity"]
-    # Fail (not crash) if the field is dropped from data instead of stored as sent.
-    assert report["data"].get("severity", "<absent>") == value
+    # The pod implementations can omit an unsupplied null. Preserve actual strings.
+    assert report["data"].get("severity") == value
+    assert {k: v for k, v in report["data"].items() if k != "severity"} == {
+        k: v for k, v in data.items() if k != "severity"
+    }
 
 
 def test_ac08_empty_or_null_member_states_is_missing(api):

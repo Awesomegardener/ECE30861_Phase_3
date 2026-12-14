@@ -1,5 +1,6 @@
 """Phase 5 unit and code-inspection checks that need no running service."""
 
+import datetime as dt
 import re
 from pathlib import Path
 
@@ -103,3 +104,21 @@ def test_validate_data_rejects_bad_final_report_fields(payload):
 def test_validate_data_returns_payload_unchanged():
     payload = {"severity": "  high  ", "impact": None}
     assert reports.validate_data("final_report", payload) is payload
+
+
+def test_final_report_omits_stored_nulls_and_preserves_supplied_fields():
+    # GET can read a stage written before null-valued fields were omitted on output.
+    data = {
+        "severity": None,
+        "malicious_actor_information": None,
+        "impact": "Service unavailable",
+        "corrective_measure_details": "Install the update",
+        "vulnerability_description": "Input validation issue",
+    }
+    report = reports.generated_report("inc-1", "final_report", data, dt.datetime.now(dt.UTC))
+    assert report["data"] == {
+        "impact": "Service unavailable",
+        "corrective_measure_details": "Install the update",
+        "vulnerability_description": "Input validation issue",
+    }
+    assert report["missing_fields"] == ["severity"]
